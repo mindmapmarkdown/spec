@@ -99,6 +99,17 @@ jobs:
       - name: spec.md names the release CHANGELOG.md records
         run: node tools/check-version-row.mjs
 
+      # RFC 0110, RFC 0114 and RFC 0117 were each written with a Korean
+      # translation, each translation opened with its link back to the English
+      # original, and none of the three English files gained the
+      # **Translations** line every RFC up to 0093 carries. Always the same
+      # direction, because that is the direction with no reader positioned to
+      # notice: the English reader is not looking for a translation they have
+      # no reason to believe exists. Three in a row is not carelessness that a
+      # reminder fixes.
+      - name: A translation and its original link to each other
+        run: node tools/check-translations.mjs
+
   links:
     name: links
     runs-on: ubuntu-latest

@@ -1,5 +1,9 @@
 # RFC 0114: Rejection examples
 
+**Translations** — [한국어](ko/0114-rejection-examples.md). This English text is
+the authoritative one; a translation is a reading aid and carries no
+normative force, and the decision recorded below is made against this file.
+
 | | |
 |---|---|
 | **Status** | Draft |
