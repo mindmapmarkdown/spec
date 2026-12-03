@@ -1,5 +1,9 @@
 # RFC 0110: Subtree exchange
 
+**Translations** — [한국어](ko/0110-subtree-exchange.md). This English text is
+the authoritative one; a translation is a reading aid and carries no
+normative force, and the decision recorded below is made against this file.
+
 | | |
 |---|---|
 | **Status** | Draft |

@@ -1,5 +1,9 @@
 # RFC 0117: A level for the Phase 2 → 3 implementation count
 
+**Translations** — [한국어](ko/0117-phase-trigger-level.md). This English text is
+the authoritative one; a translation is a reading aid and carries no
+normative force, and the decision recorded below is made against this file.
+
 | | |
 |---|---|
 | **Status** | Draft |
