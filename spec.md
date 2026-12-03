@@ -4,7 +4,7 @@
 |---|---|
 | **Version** | 0.1.1 |
 | **Status** | Draft |
-| **Last updated** | 2026-11-18 |
+| **Last updated** | 2026-12-03 |
 | **Latest text** | <https://github.com/mindmapmarkdown/spec/blob/main/spec.md> |
 | **Licence** | CC-BY-4.0 (see [`LICENSE`](LICENSE)) |
 
@@ -17,10 +17,11 @@ no stability: below 1.0 the number identifies a state, and a Breaking change
 bumps MINOR ([`VERSIONING.md` §3](VERSIONING.md#3-before-10)). The requirements
 stated here are still expected to change.
 
-Chapters 1 and 2 exist. Together they are enough to build a reader and a writer:
-Chapter 1 fixes the vocabulary and the conformance levels, and Chapter 2 says
-which tree a document denotes and which document a tree denotes. The operations
-of §1.2.4 L2 — diff, merge, and subtree exchange — are not written.
+Chapters 1, 2 and 3 exist. The first two are enough to build a reader and a
+writer: Chapter 1 fixes the vocabulary and the conformance levels, and Chapter 2
+says which tree a document denotes and which document a tree denotes. Chapter 3
+states subtree exchange, one of the three operations of §1.2.4 L2; the other
+two, diff and merge, are not written.
 
 Where the text below points to a chapter that does not exist, it is naming the
 place a rule will go rather than citing one. Do not implement against a forward
@@ -208,10 +209,12 @@ possible: a tool, or a model, can be handed one branch of a large document, work
 on it, and have the result reinserted without the rest of the document ever
 being transmitted.
 
-*(Informative)* Each of the three requires deciding which node in one tree
+*(Informative)* The first two require deciding which node in one tree
 corresponds to which in another. This specification defines no identity to key
 that decision on (§1.1.2), so it is a judgement over kind, label, position, and
-content — and the rules for making it are not yet written.
+content — and the rules for making it are not yet written. The third requires
+no such decision, because it involves one tree rather than two;
+[Chapter 3](#3-subtree-exchange) states it.
 
 *(Informative)* The tests that decide each level are the conformance suite,
 generated from the normative examples in this document; see §1.4.3.
@@ -278,6 +281,12 @@ specification (§1.1.2). Presentation state — position, colour, collapse, zoom
 view kind — belongs in a sidecar. The meaning of a document MUST NOT depend on
 any sidecar, and a document MUST lift to the same tree whether or not a sidecar
 is present.
+
+**subtree at a node** — For a node *n* of a tree, other than the root, the tree
+whose root has empty `content` and whose root's `children` is the one-element
+sequence containing *n*, with *n*'s own `kind`, `label`, `ordinal`,
+`delimiter`, `content` and `children` unchanged. *n* is said to be
+**re-rooted**.
 
 **conforming document** — Defined in §1.2.3.
 
@@ -410,10 +419,11 @@ nested headings, as a nested list, or as a mixture. This chapter fixes which
 tree a document denotes, which document a tree denotes, and what must be true of
 a tree for the second question to have an answer at all.
 
-*(Informative)* Rules are labelled by what they govern: **L** for lift, **S**
-for the trees lift can produce, **P** for canonical projection, and **E** for
-the encoding the examples are written in. The labels are stable and may be
-cited.
+*(Informative)* Rules in this chapter are labelled by what they govern: **L**
+for lift, **S** for the trees lift can produce, **P** for canonical projection,
+and **E** for the encoding the examples are written in. These are Chapter 2's
+families; [Chapter 3](#3-subtree-exchange) adds **X**. The labels are stable
+and may be cited.
 
 ### 2.1 Node kind
 
@@ -2115,6 +2125,59 @@ changes characters a reader can see. An ordered list written 1, 1, 1 comes back
 wrapped over two lines comes back on one, which is what every renderer already
 shows it as (E-4). In both cases the normalisation moves the text towards what
 the document already meant, rather than away from it.
+
+## 3. Subtree exchange
+
+*(Informative)* Chapter 2 fixes which tree a document denotes and which document
+a tree denotes. This chapter fixes what happens when one node of a tree is
+handed over on its own: which tree that is, and what its projection has to be.
+It states the third of the three operations §1.2.4 L2 requires; the other two,
+diff and merge, are not written.
+
+*(Informative)* Rules in this chapter are labelled **X**, for exchange. The
+labels are stable and may be cited.
+
+### 3.1 The subtree at a node
+
+**X-1.** For every node *n* other than the root of a well-formed tree, an L2
+implementation MUST be able to produce the canonical projection of the subtree
+at *n* (§1.3), and to lift that projection. Both MUST use only the rules of
+Chapter 2, and MUST NOT require access to the tree or the document that contains
+*n*.
+
+**X-2.** In the subtree at *n*, *n* is a child of the root. Its depth is
+therefore 1 (L-5, L-7), and the depth of each of its descendants is counted from
+it. An implementation MUST NOT carry a node's depth in the containing tree into
+the subtree at *n*.
+
+**X-3.** The root of the subtree at *n* has empty `content`. An implementation
+MUST NOT copy the containing root's `content` into it, including any
+`front_matter` entry (S-4).
+
+**X-4.** If the subtree at *n* is not well-formed, S-3 applies: an
+implementation MUST reject it and MUST NOT project it.
+
+#### 3.1.1 What X-2 decides, and what it rules out *(Informative)*
+
+X-2 is the only rule in this chapter with a consequence a reader can see.
+A section at depth 2 in the containing tree is a child of the root in the
+subtree, so P-2 writes it with a level-1 heading: a section written `## Install`
+projects, as a subtree, to `# Install`.
+
+Carrying the containing depth instead was the alternative, and three things rule
+it out. It contradicts P-2, which reads a section's heading level from the
+node's depth and from nothing else. It stops producing a conforming document at
+all once the carried depth passes 6, because S-2 bounds a section's depth where
+ATX headings stop. And it encodes the container in what was handed over: a
+subtree carrying its old depth cannot be read without the tree it came from,
+which is the access X-1 denies.
+
+X-3 closes the other way a container leaks into what it hands over. The root's
+`content` holds the document's front matter and any blocks preceding its first
+node (L-10, S-4); none of it belongs to *n*. A subtree whose root carried a
+`front_matter` entry would also be rejected under X-4 wherever that entry did
+not remain first, which makes the prohibition worth stating rather than leaving
+to be discovered.
 
 ---
 
