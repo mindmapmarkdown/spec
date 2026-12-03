@@ -10,12 +10,13 @@
 
 ## Status of this document *(Informative)*
 
-This is a working draft, released as **0.1.0**. The number names one state of
-this file together with the suite generated from it, so that an implementation
-can say what it built against and a bug report can say what it read. It promises
-no stability: below 1.0 the number identifies a state, and a Breaking change
-bumps MINOR ([`VERSIONING.md` §3](VERSIONING.md#3-before-10)). The requirements
-stated here are still expected to change.
+This is a working draft. The **Version** row above names the release it belongs
+to, and that number names one state of this file together with the suite
+generated from it, so that an implementation can say what it built against and a
+bug report can say what it read. It promises no stability: below 1.0 the number
+identifies a state, and a Breaking change bumps MINOR ([`VERSIONING.md`
+§3](VERSIONING.md#3-before-10)). The requirements stated here are still expected
+to change.
 
 Chapters 1, 2 and 3 exist. The first two are enough to build a reader and a
 writer: Chapter 1 fixes the vocabulary and the conformance levels, and Chapter 2
