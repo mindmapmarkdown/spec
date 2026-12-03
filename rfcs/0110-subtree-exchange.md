@@ -6,7 +6,7 @@ normative force, and the decision recorded below is made against this file.
 
 | | |
 |---|---|
-| **Status** | Draft |
+| **Status** | Accepted |
 | **Class** | Normative |
 | **Author(s)** | `정제영 <ok@baro.pro>` |
 | **Created** | 2026-11-17 |
@@ -373,4 +373,137 @@ is — a stated bound costs nothing — and not for removing it.
 
 ## Decision and rationale
 
-<!-- LEAVE THIS EMPTY UNTIL THE COMMENT PERIOD HAS ENDED. -->
+**Accepted**, 2026-12-01, by lazy consensus at the end of the fourteen-day
+period this RFC announced when it was filed on 2026-11-17. No objection was
+raised.
+
+**Nobody wrote.** What moved during the period was this document's own
+*Unresolved questions*: two of the six were answered on 2026-11-20 by the
+maintainer, who is required to write down why ([`GOVERNANCE.md`
+§4](../GOVERNANCE.md#4-decision-making)), and the amendment is [pull request
+115](https://github.com/mindmapmarkdown/spec/pull/115). Neither answer changed a
+rule, an example, or a word of the proposed text, so the period that had already
+run covered the text as it stands and the closing date did not move. The four
+that remain are named at the end of this section rather than left for a reader
+to collect from the section above.
+
+### Why this outcome
+
+The defect is interoperability, which is the one thing a specification exists to
+fix. §1.2.4 L2's third bullet asks an implementation to *"lift and project a
+proper subtree without access to the document that contains it"*, and no rule
+says what the result is. An implementation that hands out `## Install` for the
+subtree at `Install` is exactly as conformant today as one that hands out
+`# Install`. Two tools disagree and there is nothing to appeal to.
+
+Three things carried the decision, each checkable rather than argued.
+
+- **It adds no mechanism.** `X-1` to `X-4` are Chapter 2 applied to a re-rooted
+  tree. `P-2` already writes a section's heading level from its depth; `X-2`
+  does not change that rule, it fixes which depth the rule reads. The evidence
+  is that the reference implementation exhibits every behaviour these rules
+  require — including the one rejection — with no change made to it, measured
+  again below.
+
+- **`X-2` is the only rule with a visible consequence, and it is forced.**
+  Carrying the containing depth instead contradicts `P-2`, stops being a
+  conforming document at all once the depth passes 6 (`S-2`), and encodes the
+  parent in the child, which is the precise thing the bullet asks to be able to
+  avoid. What `X-2` adopts in its place is not invented here — Markdown
+  transclusion has rebased depth on insertion for years — and §1.4.4 asks for
+  exactly that argument before departing from an existing answer.
+
+- **It is Normative and still cannot un-conform anybody.** [`VERSIONING.md`
+  §2](../VERSIONING.md#2-the-number) calls a change Breaking when documents or
+  implementations that conformed no longer do. L2 requires all three of its
+  bullets and two of them are unwritten, so nothing can be claiming L2 today,
+  and nothing can lose a claim to this. **The cheapest moment to write a rule is
+  while the level it governs is unclaimable** — and that moment does not end
+  when the other two bullets are specified. It ends the first time somebody
+  claims L2.
+
+### Measured again on the day, not quoted
+
+*The round-trip consequence* was measured when this RFC was filed, and the table
+is taken again here rather than quoted, as RFC [0091](0091-line-endings.md)'s
+decision took its own again. This time the implementation had not moved:
+`mindmapmd`'s `origin/main` is still `85b4c09`, the commit this RFC cites, and
+the `src/` measured against is byte-identical to it.
+
+| Subtree at | Projects to | `lift(projection)` equals it |
+|---|---|---|
+| `Install`, depth 2 | `# Install\n\n- step one\n- step two\n` | yes |
+| `b`, depth 2 of `- a` / `- b` / `- c` nested | `- b\n  - c\n` | yes |
+| `C`, depth 3 of `# A` / `## B` / `### C` / `text` | `# C\n\ntext\n` | yes |
+| `B`, depth 2 of a document with front matter | `# B\n` | yes |
+| `B`, whose content is a thematic break | `# B\n\n---\n` | yes |
+
+Every projection is the one this RFC predicts, character for character.
+
+The fifth row is new. *Why no fragment can be read as front matter* argues that
+hazard away in prose and checks one case in passing; a claim that a hazard
+cannot occur earns a row more than a behaviour nobody doubted.
+
+`S-6` behaves as described, and it is worth stating in full because it is the
+only place this RFC asks an implementation to refuse. `999999999. a` followed by
+`1. b` lifts to ordinals `999999999` and `1000000000`. That tree is well-formed,
+and it projects to `999999999. a\n999999999. b\n` — `P-3` writing the second
+item with the same marker, exactly as this RFC says it does. Re-root that second
+item and the tree is no longer well-formed; the reference implementation reports
+
+```
+S-6: an ordered list at  starts at 1000000000, which no marker can carry
+```
+
+and refuses to project it. That is `X-4`, exhibited by an implementation that
+has never read this RFC.
+
+One blemish, which belongs to `mindmapmd` rather than to this specification: the
+message names the offending list by an empty path, leaving two spaces after
+*"at"*. It should be raised there, not fixed here.
+
+### What landing this requires in `spec.md`
+
+Accepting an RFC records a decision; it does not make the edit the decision
+authorises. That edit is its own change and
+[`GOVERNANCE.md` §3](../GOVERNANCE.md#3-classes-of-change) classes it on its own.
+What it has to contain is settled by this document:
+
+- **Chapter 3, and §3.1 within it** — `X-1` to `X-4` as written above, with the
+  chapter's intro carrying the labelling sentence for `X` that §2's intro
+  carries for `L`, `S`, `P` and `E`.
+- **§1.3** — the term *subtree at a node*, as the construction given above
+  rather than as a relation.
+- **§2's labelling note** — amended to say that it lists Chapter 2's families,
+  which it does not currently say because until now there were no others.
+- **§1.2.4 L2's third informative paragraph** — *"Each of the three requires
+  deciding which node in one tree corresponds to which in another"* becomes
+  false the moment `X-1` lands, because the third requires no such decision. It
+  has to say the **first two**. That correction is Clarifying and rides along
+  rather than waiting: a false informative sentence sitting beside the rules
+  that falsify it is worse than either fixing it or deferring the whole change.
+- **The *Status of this document* paragraph** — *"Chapters 1 and 2 exist"* and
+  *"The operations of §1.2.4 L2 … are not written"* both have to say that
+  Chapter 3 exists and holds one of the three.
+- **Examples** — each subtree example placed beside the example for the document
+  that contains it, so that a reader can check the re-rooting relation the suite
+  cannot yet express, and `examples/examples.json` regenerated rather than
+  edited.
+
+### The four questions this leaves open
+
+Accepted with these open, deliberately, and each is open in a way that no answer
+to it can contradict what is accepted here.
+
+3. **How a caller names *n*.** The subtree at *n* is defined; addressing *n* is
+   not. Tangled with reinsertion, so it waits for it.
+4. **Reinsertion.** `X-2` and `X-3` discard depth, siblings and the parent's
+   content. Restoring them is a correspondence question.
+5. **An example kind carrying more than one tree.** Needed to make the
+   re-rooting relation checkable by the suite rather than by a reader, and
+   needed by diff and merge regardless.
+6. **Node correspondence, diff and merge** — the other two bullets of L2.
+
+`L-15` is no longer free: RFC [0114](0114-rejection-examples.md) takes it.
+`S-9`, `P-13` and `E-11` still are, and `C`, `D` and `M` remain reserved for
+correspondence, diff and merge.
