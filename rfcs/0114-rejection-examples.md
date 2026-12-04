@@ -583,8 +583,10 @@ None of this changes what is accepted here. `L-15`, the two kinds, the eleven
 cases and §2.4.1's rewrite stand as written. What falls is one cell of an
 informative table, and a table in an RFC is a record of what was measured when
 it was written, so it is corrected here rather than edited there. Two things are
-filed instead, neither in this RFC's scope: the implementation defect, and the
-question of what `whitespace` denotes.
+filed instead, neither in this RFC's scope: the implementation defect,
+`mindmapmd` [#34](https://github.com/mindmapmarkdown/mindmapmd/issues/34), and
+the question of what `whitespace` denotes, `spec`
+[#124](https://github.com/mindmapmarkdown/spec/issues/124).
 
 It also answers part of question 6 before it is asked. A `non-conforming` case
 for `S-7` would not have caught the silent loss, because the silent loss
