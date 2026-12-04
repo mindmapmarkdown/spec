@@ -453,8 +453,8 @@ The defect is a promise with nothing behind it. §1.2.3 defines a conforming
 document and says *"What an implementation does with such a document is
 specified in Chapter 2"*, and for a document that is **not** one, every `MUST`
 in Chapter 2 about refusal has a **tree** as its subject. The obligation is
-carried, today, by one sentence marked *(Informative)* — which §1.2.2 defines as
-creating no obligation at all. `L-15` is the whole of this RFC's normative
+carried, today, by one sentence marked *(Informative)* — which §1.2.2 defines
+as creating no obligation at all. `L-15` is the whole of this RFC's normative
 content, and it is one sentence long because the gap is one sentence wide.
 
 Three things carried the decision, each checkable rather than argued.
@@ -537,11 +537,11 @@ makes the case larger rather than smaller.
 *Motivation* §3's table says no document reaches `S-7`, on the evidence of 31
 documents written to provoke it. A 32nd does, and it is one a person can type.
 
-Eight space characters are removed by JavaScript's `String.prototype.trim()` and
-are not whitespace to CommonMark: U+00A0, U+1680, U+2000, U+2007, U+202F,
-U+205F, U+3000 and U+FEFF. `labelOf` trims with it — `src/lift.js:386` for
-an item label, `:394` for a heading's. Measured, that produces two
-outcomes, and the quieter one is the worse:
+Eight space characters are removed by JavaScript's `String.prototype.trim()`
+and are not removed by the rule CommonMark states: U+00A0, U+1680, U+2000,
+U+2007, U+202F, U+205F, U+3000 and U+FEFF. `labelOf` trims with it —
+`src/lift.js:386` for an item label, `:394` for a heading's. Measured, that
+produces two outcomes, and the quieter one is the worse:
 
 - **`- ` + U+00A0, with nothing else in the label** — and the same for the other
   seven — is **refused**, citing `S-7`. So a document does reach `S-7`, and that
@@ -552,14 +552,32 @@ outcomes, and the quieter one is the worse:
   specification exists to prevent — a round-trip that loses a character where it
   is hardest to notice — reached by four keystrokes.
 
-**Which outcome is correct is not decidable from `spec.md`.** `E-4` records a
+**`spec.md` never says which characters `whitespace` denotes.** `E-4` records a
 label *"with leading and trailing whitespace removed"* and `P-8` forbids a line
-ending *"in whitespace"*, and the document never says which characters
-**whitespace** denotes. The reference implementation answers with JavaScript's
-definition; CommonMark answers with a narrower one. Until the specification
-answers, an implementation in either language is conformant and the two disagree
-about a document — which is the same defect this RFC's own motivation names, in
-a different rule.
+ending *"in whitespace"*, and neither says which characters that is. §1.5.1
+argues for inheriting CommonMark's answer, and CommonMark 0.31.2 gives one
+explicitly: a paragraph's and a heading's raw content is formed *"by
+concatenating the lines and removing initial and final spaces or tabs."* Spaces
+or tabs — not the Zs category, which U+00A0 and six of the eight above belong
+to. So the narrow reading is almost certainly the intended one; what is missing
+is any sentence saying so, and until there is one, `E-4`'s trim is this
+specification's own operation with an undefined term in it.
+
+**The substrate loses the character first, which is the part that matters for
+an implementer.** Measured against `commonmark.js` 0.31.2, the parser this
+implementation is layered on: U+00A0 followed by `h`, as an ordinary paragraph,
+parses to the inline text `h` and renders as `<p>h</p>`, because
+`inlines.js:983` trims the block's string content with JavaScript's `trim()`
+rather than with the rule quoted above. The consequence for anyone writing a
+second implementation is concrete: **a label taken from the CommonMark AST
+cannot satisfy `E-4`**, which asks for the inline content *"exactly as it
+appears in the source."* It has to be read from the document text, which is
+what `rawSourceOf` does — and then `labelOf` gives the character back with a
+`trim()` wider than the rule. The narrow trim is already in the same file, one
+function away: `trimLines` removes a space or a tab and nothing else, and it is
+what a recorded `source` is trimmed with. So the two answers disagree inside
+one document — a paragraph ending in U+00A0 round-trips byte for byte, and the
+same character at the end of a label does not survive.
 
 None of this changes what is accepted here. `L-15`, the two kinds, the eleven
 cases and §2.4.1's rewrite stand as written. What falls is one cell of an
