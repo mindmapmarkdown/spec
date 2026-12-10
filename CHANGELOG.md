@@ -13,6 +13,46 @@ tests or how a rule is read.
 
 ## Unreleased
 
+### Added
+
+- **Chapter 3 — subtree exchange, and the `X` rule family.** RFC
+  [0110](rfcs/0110-subtree-exchange.md), accepted 2026-12-01 and landed
+  2026-12-03. §3.1 fixes what the subtree at a node *is*: `X-1` requires an L2
+  implementation to produce it for every node but the root, `X-2` makes that
+  node a child of the subtree's root and so discards its depth and its siblings,
+  `X-3` empties the new root's `content`, and `X-4` sends a subtree that is not
+  well-formed to `S-3`. §3.1.1 is informative and says what `X-2` rules out.
+
+  **Rules go from 44 to 48** — `L` 14, `S` 8, `P` 12, `E` 10, `X` 4. `X` is the
+  first family outside Chapter 2, which is why §2's labelling note now ends
+  *"These are Chapter 2's families; Chapter 3 adds X."* Four more of the six
+  edits RFC 0110's decision requires came with it: §1.3's term *subtree at a
+  node*, that labelling note, §1.2.4 L2's third informative paragraph — which
+  `X-1` made false — and the *Status of this document* paragraph, which now
+  reads *"Chapters 1, 2 and 3 exist."*
+
+  **The sixth edit is not in: the four rules have no examples.** None of the
+  suite's 54 examples cite an `X` rule, and Chapter 3 holds no fenced block at
+  all; every example still sits in §2.1 through §2.6. RFC 0110's decision asked
+  for each subtree example to be placed beside the example for the document that
+  contains it, *"so that a reader can check the re-rooting relation the suite
+  cannot yet express"*, and that half is still owed. Why the suite cannot decide
+  them is recorded rather than left open — it needs an example kind carrying
+  more than one tree, which is open question 5 of the same decision — and
+  [`VERSIONING.md` §5](VERSIONING.md#5-what-10-would-mean) condition 2 is what
+  will require closing it, since it wants an example for every rule or a
+  recorded reason there is none.
+
+  **The suite is otherwise untouched.**
+  [`examples/examples.json`](examples/examples.json) differs from `v0.1.1` only
+  in `start_line` and `end_line` — 54 examples then and now, every `markdown`
+  and `tree` byte-identical — because the new chapter sits below them and pushed
+  their line numbers down. The same thing 0.1.1 said about `v0.1.0`, for the
+  same reason.
+
+  Normative ([`GOVERNANCE.md` §3](GOVERNANCE.md#3-classes-of-change)): it adds
+  requirements and withdraws none, so nothing that conformed stops conforming.
+
 ### Changed
 
 - **`spec.md` says 0.1.1, which is what 0.1.1 shipped claiming not to be.**
@@ -41,6 +81,27 @@ tests or how a rule is read.
   matters; the check then needs no git and no network, so a shallow CI clone and
   a contributor's machine get the same answer; and a tag can be pushed after the
   merge that should have carried the row, which is the window the check closes.
+
+- **`spec.md` named its release a second time, in prose, and the check read only
+  the row.** The entry above corrected the **Version** row. Four lines below it
+  a sentence still read *"released as 0.1.0"*, untouched, and
+  `tools/check-version-row.mjs` matched a regex against the row alone — so
+  `spec.md` would have gone on contradicting itself through 0.2.0 with CI green
+  over it. The sentence now points at the row instead of restating it, which is
+  the treatment the duplicated translations line got one release earlier: delete
+  the copy rather than correct it, then check that it cannot come back.
+
+  `check-version-row.mjs` gains `versionsInProse` — `spec.md` must not spell a
+  release number anywhere but the **Version** row. The hard part is that a
+  release number and a section number are spelled alike: `0.1.1` and `§1.2.4`
+  are both three dot-separated runs of digits. Two occurrences are therefore
+  excluded, one written after `§` and one on a heading line, which is where a
+  section number appears without its `§`. Measured on `spec.md` before the rule
+  was written, that takes sixty-odd matches down to exactly two — the row, and
+  the sentence this was written for.
+
+  Editorial, and the suite is byte-identical: `examples/examples.json` does not
+  differ from the commit before it in any field.
 
 ---
 
