@@ -84,10 +84,34 @@ gets to decide later that the conditions have not been met.
 |---|---|---|
 | **Phase 0 → 1** | ≥ 3 external contributors with merged pull requests **and** ≥ 3 tagged releases | Committer role introduced. Merge rights extended beyond the maintainer. |
 | **Phase 1 → 2** | ≥ 2 committers affiliated with ≥ 2 distinct organizations | TSC formed. Normative decisions move from the maintainer to a TSC majority. |
-| **Phase 2 → 3** | ≥ 3 independent conformant implementations **and** ≥ 2 organizations depending on the specification in production | Transfer to a neutral foundation is formally evaluated and the evaluation is published, whatever its outcome. |
+| **Phase 2 → 3** | ≥ 3 independent implementations conformant at **L1 or above**, **and** ≥ 2 organizations depending on the specification in production | Transfer to a neutral foundation is formally evaluated and the evaluation is published, whatever its outcome. |
 
 "External" means not employed by, contracted to, or otherwise directed by the organization
 that currently maintains the project.
+
+"Independent" has the sense [`VERSIONING.md` §5](VERSIONING.md#5-what-10-would-mean)
+condition 3 gives it: written by people who did not write the specification. An
+implementation counted here must also state the level and the release it claims, which
+[`spec.md` §1.2.4](spec.md#124-conforming-implementations) and [`VERSIONING.md`
+§4](VERSIONING.md#4-what-a-conformance-claim-cites) already require of any conformance
+claim. A count of implementations that have claimed nothing is not a number, and the first
+sentence of this section says why that matters.
+
+**L1 or above**, because [`spec.md` §1.2.4](spec.md#124-conforming-implementations) places
+L0's requirement on documents rather than on software, and says what follows from that:
+every existing Markdown reader, editor, renderer, and diff tool is an L0 implementation
+*without modification*. A count that admitted L0 was met before this specification was
+written.
+
+A claim counts **while it is still true of the current release** — while no Breaking change
+has been released since the release the claim names. From 1.0 onward that is readable from
+the number, because [`VERSIONING.md` §2](VERSIONING.md#2-the-number) gives a Breaking change
+a MAJOR bump, so a claim counts within its own MAJOR. During 0.x it is readable from
+[`CHANGELOG.md`](CHANGELOG.md), because [`VERSIONING.md` §3](VERSIONING.md#3-before-10)
+gives a Breaking change a MINOR bump there while §2 gives MINOR to Normative changes as
+well, so the number alone cannot tell the two apart. A PATCH release, and a MINOR release
+from 1.0 onward, never un-count a claim: §2 defines both as changes nothing that conformed
+stops conforming to.
 
 When a trigger is met, the transition is opened as an issue within 30 days.
 
