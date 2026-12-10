@@ -6,7 +6,7 @@ normative force, and the decision recorded below is made against this file.
 
 | | |
 |---|---|
-| **Status** | Draft |
+| **Status** | Accepted |
 | **Class** | Normative |
 | **Author(s)** | `정제영 <ok@baro.pro>` |
 | **Created** | 2026-11-18 |
@@ -431,4 +431,207 @@ that this grows rather than that it is finished.
 
 ## Decision and rationale
 
-<!-- LEAVE THIS EMPTY UNTIL THE COMMENT PERIOD HAS ENDED. -->
+**Accepted**, 2026-12-04, by lazy consensus at the end of the fourteen-day
+period re-run from the 2026-11-20 revision. No objection was raised.
+
+**Nobody wrote, and the proposal did not move.** What moved was underneath it.
+Its own *Unresolved questions* were answered on 2026-11-20 by the maintainer,
+who is required to write down why ([`GOVERNANCE.md`
+§4](../GOVERNANCE.md#4-decision-making)); the amendment is [pull request
+115](https://github.com/mindmapmarkdown/spec/pull/115), and because one answer
+renamed the rule from `S-9` to `L-15` the period was re-run from that revision,
+which is why it closes today rather than on 2026-12-02. Since then RFC
+[0110](0110-subtree-exchange.md) landed in `spec.md` on 2026-12-03, taking the
+rule count past the number this document states, and `mindmapmd`
+[#33](https://github.com/mindmapmarkdown/mindmapmd/pull/33) changed the wording
+of a message measured here. Both are recorded below: a decision that rests on
+measurement has to say when the thing measured moved.
+
+### Why this outcome
+
+The defect is a promise with nothing behind it. §1.2.3 defines a conforming
+document and says *"What an implementation does with such a document is
+specified in Chapter 2"*, and for a document that is **not** one, every `MUST`
+in Chapter 2 about refusal has a **tree** as its subject. The obligation is
+carried, today, by one sentence marked *(Informative)* — which §1.2.2 defines
+as creating no obligation at all. `L-15` is the whole of this RFC's normative
+content, and it is one sentence long because the gap is one sentence wide.
+
+Three things carried the decision, each checkable rather than argued.
+
+- **A conforming implementation pays nothing for `L-15`.** The implementation it
+  costs something is the one that silently coerces — and that coercion was
+  reproduced today, below, with the section gone from the output and nothing in
+  the published suite in a position to notice. A rule that only constrains the
+  behaviour nobody wants to defend is the cheapest kind to add.
+
+- **The scoping is what keeps it inside L0's promise.** `L-15` binds **L1** and
+  `S-3` does not, which looks like an inconsistency until the asymmetry is
+  read: an L0 implementation is every existing Markdown renderer *"without
+  modification"* (§1.2.4) and is never handed a tree, so `S-3` cannot reach one,
+  while an unscoped `L-15` would reach all of them and require a renderer to
+  refuse to render. §1.2.4 says a requirement that fails L0 *"fails §1.4.1 with
+  it."* The scope is not a hedge; it is the rule being stated at the only width
+  that survives §1.4.1.
+
+- **The answer that declines something accepts something in its place.**
+  Question 2 refuses to make the suite's format normative and commits to
+  `examples/README.md` instead, *"with this RFC, not before."* That is the part
+  of this decision that can decay, because nothing checks it: the measurement
+  that `examples/` holds `examples.json` and nothing else still holds today, and
+  the only thing that will change it is the landing doing what the answer says.
+
+### Measured again on the day, not quoted
+
+Every number below was taken again today against `mindmapmd` at `origin/main`,
+commit `f77926c`, with a clean working tree, rather than copied from the
+sections above — the practice RFC [0091](0091-line-endings.md) and RFC
+[0110](0110-subtree-exchange.md) each followed in their own decisions.
+
+The suite, unchanged:
+
+| | |
+|---|---|
+| examples | 54 |
+| inputs that are **not** conforming documents | **0** |
+| trees that are **not** well-formed | **0** |
+
+The coercion, reproduced through the implementation's unchecked writer — the one
+function documented as *"the writing half of projection, with no
+well-formedness check"*, which is what an implementation without the §2.4 check
+amounts to. Handed the `S-1` tree, it writes `- a`, the section is **gone**, and
+lifting that output back gives a tree with one node where the original had two.
+
+The eleven cases, each run against the implementation: **all eleven are
+refused.** Ten report the rule in the first column. The eleventh — a `section`
+label holding a line feed, which is `S-8` — is refused and reported as
+
+```
+S-7: the canonical projection lifts to a different tree
+```
+
+exactly as the table above says, which is the record unresolved question 4 is
+left to resolve.
+
+One quoted message has moved. `mindmapmd`
+[#33](https://github.com/mindmapmarkdown/mindmapmd/pull/33) merged on
+2026-12-03, during this period, and the `S-6` refusal now reads
+
+```
+S-6: an ordered list at the root starts at 1000000000, which no marker can carry
+```
+
+where the gap after *at* used to be empty. The verdict is the same one; only its
+wording changed, and it changed because re-measuring RFC 0110 read the sentence
+rather than matching `/S-6/` against it.
+
+**One number above is stale.** *Motivation* opens with *"forty-four rules"*;
+measured today, `spec.md` states **48** — L 14, S 8, P 12, E 10, X 4 — because
+RFC 0110 landed Chapter 3 on 2026-12-03. The argument is untouched: *"eight
+rules, `S-1` through `S-8`"* is still eight, still exactly the rules the suite
+cannot exercise, and four more rules in a family the suite does not reach either
+makes the case larger rather than smaller.
+
+### What re-measuring found that this RFC did not
+
+*Motivation* §3's table says no document reaches `S-7`, on the evidence of 31
+documents written to provoke it. A 32nd does, and it is one a person can type.
+
+Eight space characters are removed by JavaScript's `String.prototype.trim()`
+and are not removed by the rule CommonMark states: U+00A0, U+1680, U+2000,
+U+2007, U+202F, U+205F, U+3000 and U+FEFF. `labelOf` trims with it —
+`src/lift.js:386` for an item label, `:394` for a heading's. Measured, that
+produces two outcomes, and the quieter one is the worse:
+
+- **`- ` + U+00A0, with nothing else in the label** — and the same for the other
+  seven — is **refused**, citing `S-7`. So a document does reach `S-7`, and that
+  cell's *no* is wrong as of today.
+- **`- ` + U+00A0 + `x`** is **accepted**, and the character is gone: it lifts to
+  the label `x` and projects to `- x`. A leading or trailing one is deleted, an
+  interior one survives, and nothing reports anything. That is the failure this
+  specification exists to prevent — a round-trip that loses a character where it
+  is hardest to notice — reached by four keystrokes.
+
+**`spec.md` never says which characters `whitespace` denotes.** `E-4` records a
+label *"with leading and trailing whitespace removed"* and `P-8` forbids a line
+ending *"in whitespace"*, and neither says which characters that is. §1.5.1
+argues for inheriting CommonMark's answer, and CommonMark 0.31.2 gives one
+explicitly: a paragraph's and a heading's raw content is formed *"by
+concatenating the lines and removing initial and final spaces or tabs."* Spaces
+or tabs — not the Zs category, which U+00A0 and six of the eight above belong
+to. So the narrow reading is almost certainly the intended one; what is missing
+is any sentence saying so, and until there is one, `E-4`'s trim is this
+specification's own operation with an undefined term in it.
+
+**The substrate loses the character first, which is the part that matters for
+an implementer.** Measured against `commonmark.js` 0.31.2, the parser this
+implementation is layered on: U+00A0 followed by `h`, as an ordinary paragraph,
+parses to the inline text `h` and renders as `<p>h</p>`, because
+`inlines.js:983` trims the block's string content with JavaScript's `trim()`
+rather than with the rule quoted above. The consequence for anyone writing a
+second implementation is concrete: **a label taken from the CommonMark AST
+cannot satisfy `E-4`**, which asks for the inline content *"exactly as it
+appears in the source."* It has to be read from the document text, which is
+what `rawSourceOf` does — and then `labelOf` gives the character back with a
+`trim()` wider than the rule. The narrow trim is already in the same file, one
+function away: `trimLines` removes a space or a tab and nothing else, and it is
+what a recorded `source` is trimmed with. So the two answers disagree inside
+one document — a paragraph ending in U+00A0 round-trips byte for byte, and the
+same character at the end of a label does not survive.
+
+None of this changes what is accepted here. `L-15`, the two kinds, the eleven
+cases and §2.4.1's rewrite stand as written. What falls is one cell of an
+informative table, and a table in an RFC is a record of what was measured when
+it was written, so it is corrected here rather than edited there. Two things are
+filed instead, neither in this RFC's scope: the implementation defect,
+`mindmapmd` [#34](https://github.com/mindmapmarkdown/mindmapmd/issues/34), and
+the question of what `whitespace` denotes, `spec`
+[#124](https://github.com/mindmapmarkdown/spec/issues/124).
+
+It also answers part of question 6 before it is asked. A `non-conforming` case
+for `S-7` would not have caught the silent loss, because the silent loss
+produces a **conforming** document. The case that catches it is a well-formed
+tree with its canonical document pinned — which is exactly what question 6 asks
+whether the suite should carry.
+
+### What landing this requires in `spec.md`
+
+Accepting an RFC records a decision; it does not make the edits the decision
+permits. Those are a change of their own and [`GOVERNANCE.md`
+§3](../GOVERNANCE.md#3-classes-of-change) grades them separately. What goes into
+them this document has already settled:
+
+- **`L-15` in §2.4**, printed immediately before `S-3`, where the pair reads as
+  one thing.
+- **§2.6 — the two kinds**, `example non-conforming` and `example
+  not-well-formed`, with the same `.` separator the existing examples use.
+- **The eleven cases**, each beside the rule it exercises in §2.4.
+- **§2.4.1's last paragraph**, rewritten: the recorded reason is right for five
+  of the seven shape rules and the format is no longer the obstacle for the
+  other two, and the informative *"lift assigns it no tree"* cites `L-15`
+  rather than asserting it.
+- **`examples/README.md`**, which question 2 accepted in place of a normative
+  format, and which lands with this RFC rather than after it.
+- **The extractor and its tests**, which refuse an unrecognised flavour today
+  and so must learn both names before either case can be written.
+- **`examples/examples.json` regenerated**, never edited.
+
+### The questions this decision leaves open
+
+Accepted with four questions open, deliberately. None of them can be answered
+in a way that contradicts what is accepted here.
+
+4. **`S-7`'s reading order.** The eleventh case is the record of why it matters:
+   a correct verdict reached through the wrong rule. This RFC takes the reading
+   that makes it conformant and does not settle which reading the document
+   means.
+5. **An example kind carrying more than one tree.** Needed for the re-rooting
+   relation RFC 0110 left to the reader, and for diff and merge. This RFC's
+   contribution is the spelling: `example <name>` leaves the room.
+6. **Whether projection deserves positive cases of its own.** The finding above
+   is an argument for yes, found after the question was filed.
+
+**What implementation experience is expected to teach us** is whether eleven is
+the right number. `S-6` has five clauses and the table tests two. The cases are
+cheap and the argument for more of them is the argument for the suite, so the
+expectation is that this grows rather than that it is finished.
