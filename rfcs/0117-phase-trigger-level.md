@@ -6,7 +6,7 @@ normative force, and the decision recorded below is made against this file.
 
 | | |
 |---|---|
-| **Status** | Draft |
+| **Status** | Accepted |
 | **Class** | Normative |
 | **Author(s)** | `정제영 <ok@baro.pro>` |
 | **Created** | 2026-11-24 |
@@ -353,3 +353,144 @@ first sentence, one level down. Left to a later pull request, which needs no RFC
 because recording facts changes no condition.
 
 ## Decision and rationale
+
+**Accepted**, by lazy consensus at the end of the fourteen-day period this RFC
+announced when it was filed on 2026-11-24. The period ended **2026-12-08** with
+no objection raised. This decision is written on **2026-12-10**, two days after
+it: [`GOVERNANCE.md` §4](../GOVERNANCE.md#4-decision-making) says a proposal
+with no unresolved objection *"after its comment period is accepted"* and that
+*"silence is assent"*, so the acceptance happened on the closing day by the
+rule's own terms and what is late is the record rather than the decision. The
+record says so instead of back-dating itself, and every number below was taken
+on 2026-12-10, because the norm here is to re-measure rather than quote.
+
+**Nobody wrote, and the proposal did not move.** [Pull request
+117](https://github.com/mindmapmarkdown/spec/pull/117), the discussion this RFC
+names, carries zero comments and zero reviews; the only thing filed in the whole
+fourteen days was [issue
+124](https://github.com/mindmapmarkdown/spec/issues/124), by the maintainer,
+about an undefined term elsewhere. One revision landed inside the period —
+`5907e96` on 2026-11-26 — and it only **added** a bullet to *Interaction with
+existing text*, recording that [`VERSIONING.md`
+§5](../VERSIONING.md#5-what-10-would-mean) condition 3 gets a stricter rule and
+where. It renamed nothing, required nothing, and changed no word of the
+proposal. So, unlike RFC [0114](0114-rejection-examples.md) — where an answer
+renamed a rule §2 says may be cited, and the fourteen days were re-run from it —
+the period was not re-run here, and 2026-12-08 is the date it ended.
+
+### Why this outcome
+
+**The two documents now agree, which this RFC asked not to be assumed.** Its
+*Interaction with existing text* named two dependencies rather than taking them
+for granted, and both have since landed. `VERSIONING.md` §5 condition 3 reads
+*"Two independent implementations pass at L1 or above"* ([pull request
+116](https://github.com/mindmapmarkdown/spec/pull/116)) and carries the
+whole-suite release rule ([pull request
+118](https://github.com/mindmapmarkdown/spec/pull/118)). Accepting this states
+the L1 floor in both of the places that count implementations, which was the
+point of naming the dependency.
+
+**It costs no implementation anything.** `node tools/extract-examples.mjs
+--check` reports no drift and `node tools/check-links.mjs` passes, both run
+today. `spec.md` is not in the diff, so no rule of Chapter 2 moves and *The
+round-trip consequence* holds by construction rather than by measurement.
+
+**The part that can decay is the count, which this RFC does not record.** It
+pins what the count admits and leaves a register of claims to a later pull
+request. Until there is one, the trigger's state is readable only by doing what
+was done below — which is the argument that question already makes against
+itself.
+
+### Measured again on the day, not quoted
+
+The row being replaced reads today word for word as *The table row* quotes it,
+and the paragraph the three new ones join is there: `GOVERNANCE.md` carries one
+paragraph under §5's table fixing the sense of `"External"` for the Phase 0 → 1
+trigger, which is exactly the role the new paragraphs take.
+
+**The measured effect of this RFC is to move the Phase 2 → 3 count from met to 0
+of 3.** Under the wording being replaced the count was already satisfied: §1.2.4
+makes every existing Markdown reader, editor, renderer and diff tool an L0
+implementation *without modification*, and their authors are independent in
+precisely the sense required — people who did not write this specification. One
+claim exists in the form [`VERSIONING.md`
+§4](../VERSIONING.md#4-what-a-conformance-claim-cites) requires: `mindmapmd`'s
+README states *"Mindmap Markdown 0.1.1, level L1"*. It clears the floor this RFC
+sets and still counts for nothing, because every commit carrying content in that
+repository is this specification's author's. So the number this RFC leaves on
+the table is **0**, and that is the correction it was written to make — worth
+stating as a number rather than as an argument.
+
+### What re-measuring found that this RFC did not
+
+**Condition 3's whole-suite test is already failing, for a reason it was not
+written to catch.** Pull request 118 stated it as: a claim counts when
+`examples/examples.json` for the release it names is identical to the one 1.0
+ships. Measured today against the `v0.1.1` tag, that file differs by 108
+insertions and 108 deletions, and **every one of them is a `start_line` or
+`end_line`**. All 54 examples' `markdown` and `tree` are byte-identical, and
+there were 54 then and 54 now; the file moved because landing Chapter 3 on
+2026-12-03 pushed the later examples down `spec.md`. So the one L1 claim in
+existence already fails condition 3's test, and it fails on provenance metadata
+that says nothing about what the implementation ran.
+
+Nothing in that touches what is accepted here — it is condition 3's text, not
+this RFC's — and it sharpens this RFC's own choice. This RFC deliberately took
+the Breaking line rather than the whole-suite rule, and the 2026-11-26 revision
+wrote down why. Today shows the whole-suite rule is stricter than its author
+intended: line numbers trip it. The repair is to compare the examples rather
+than the file — `markdown`, `tree` and kind — and both 116 and 118 landed as
+`docs:` pull requests without an RFC, so how to grade a condition 3 edit already
+has a precedent.
+
+**The document this RFC's third paragraph relies on is missing its largest
+entry.** That paragraph makes [`CHANGELOG.md`](../CHANGELOG.md) decide the 0.x
+case, because [§6](../VERSIONING.md#6-release-procedure) makes a dated entry a
+condition of releasing and the entries name their class, so whether a Breaking
+change shipped is *"a published fact rather than a question put to whoever is
+counting."* Measured: the only entry under `## Unreleased` since `v0.1.1` is the
+Editorial version-row fix of 2026-11-18. Chapter 3 — Normative, eighty-five
+lines of `spec.md` and a regenerated suite — landed in `56894ff` on 2026-12-03
+and recorded nothing.
+
+The mechanism survives that, because §6 makes the entry a condition of
+**releasing** rather than of merging, so the gap has to close before 0.2.0
+ships. What is missing is anything that checks it. `tools/check-version-row.mjs`
+compares the **Version** row against the newest release heading and asks nothing
+about whether `main`'s changes are recorded — the same shape of hole it was
+written to close one row over. This RFC is what makes that load-bearing beyond
+release notes: it puts a governance trigger on the same file.
+
+### What landing this requires in `GOVERNANCE.md`
+
+- §5's Phase 2 → 3 row becomes the row given in *The table row*. The count stays
+  at three, the second conjunct is untouched, and the action is untouched.
+- The three paragraphs of *The note below the table* join the `"External"`
+  paragraph beneath §5's table.
+- Nothing else moves. `spec.md`, `VERSIONING.md`, `examples/examples.json` and
+  the generated suite are not in that diff.
+- `node tools/check-links.mjs` must pass over the five new anchors —
+  `VERSIONING.md` §2, §3, §4 and §5, and `CHANGELOG.md` — all of which exist
+  today.
+
+That landing is a separate change and is graded on its own.
+[§9](../GOVERNANCE.md#9-amending-this-document) makes it Normative, and this
+document is the RFC it requires.
+
+### The questions this decision leaves open
+
+Both *Not blocking* questions survive. One has had its ground move.
+
+**Whether the floor should be revisited once L2 becomes testable.** The question
+was written while Chapter 3 was a proposal. It landed on 2026-12-03, so
+`spec.md` now states one of L2's three requirements — lifting and projecting a
+proper subtree — and the other two, diff and merge, still need an RFC each. The
+argument the question defers can be made when all three are written; `L1 or
+above` already admits an L2 implementation, so nothing waits on it.
+
+**Whether the project should keep a register of the claims it counts.** Taking
+the count today is what a register would have made unnecessary: it took one
+README and the commit authorship of one repository. That is cheap at one claim
+and not reproducible by anyone who is not the maintainer, which is the
+question's own argument, one level down. Still a later pull request, and still
+needing no RFC, because recording facts changes no condition.
