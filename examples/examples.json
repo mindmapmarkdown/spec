@@ -1080,8 +1080,8 @@
       "example": 39,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1657,
-      "end_line": 1664,
+      "start_line": 1813,
+      "end_line": 1820,
       "markdown": "# A\n## B\n",
       "tree": {
         "content": [],
@@ -1106,8 +1106,8 @@
       "example": 40,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1677,
-      "end_line": 1689,
+      "start_line": 1833,
+      "end_line": 1845,
       "markdown": "- Setup\n\n  Run the installer.\n\n- Verify\n",
       "tree": {
         "content": [],
@@ -1136,8 +1136,8 @@
       "example": 41,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1695,
-      "end_line": 1703,
+      "start_line": 1851,
+      "end_line": 1859,
       "markdown": "- a\n\n  -\n",
       "tree": {
         "content": [],
@@ -1162,8 +1162,8 @@
       "example": 42,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1709,
-      "end_line": 1722,
+      "start_line": 1865,
+      "end_line": 1878,
       "markdown": "10. a\n\n11.\n\n   > q\n",
       "tree": {
         "content": [],
@@ -1196,8 +1196,8 @@
       "example": 43,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1727,
-      "end_line": 1736,
+      "start_line": 1883,
+      "end_line": 1892,
       "markdown": "10. a\n\n    > q\n",
       "tree": {
         "content": [],
@@ -1222,8 +1222,8 @@
       "example": 44,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1741,
-      "end_line": 1757,
+      "start_line": 1897,
+      "end_line": 1913,
       "markdown": "# Steps\n\n9. Prepare\n   - Back up\n10. Deploy\n    - Swap\n",
       "tree": {
         "content": [],
@@ -1272,8 +1272,8 @@
       "example": 45,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1763,
-      "end_line": 1776,
+      "start_line": 1919,
+      "end_line": 1932,
       "markdown": "1. Overview\n\nOverview text.\n\n2. Detail\n",
       "tree": {
         "content": [],
@@ -1306,8 +1306,8 @@
       "example": 46,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1782,
-      "end_line": 1804,
+      "start_line": 1938,
+      "end_line": 1960,
       "markdown": "# Rollout\n\n1. Build\n2. Verify\n\nThen, on each server:\n\n1. Stop\n2. Swap\n",
       "tree": {
         "content": [],
@@ -1363,8 +1363,8 @@
       "example": 47,
       "section": "2.5.2",
       "heading": "Projection worked through",
-      "start_line": 1816,
-      "end_line": 1831,
+      "start_line": 1972,
+      "end_line": 1987,
       "markdown": "# Install\n\nNode.js 20 or later.\n\n## Requirements\n\n- git\n",
       "tree": {
         "content": [],
@@ -1401,8 +1401,8 @@
       "example": 48,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2005,
-      "end_line": 2013,
+      "start_line": 2161,
+      "end_line": 2169,
       "markdown": "# Guide\n\n## **Fast** start\n",
       "tree": {
         "content": [],
@@ -1427,8 +1427,8 @@
       "example": 49,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2020,
-      "end_line": 2027,
+      "start_line": 2176,
+      "end_line": 2183,
       "markdown": "Head\nmore\n===\n",
       "tree": {
         "content": [],
@@ -1446,8 +1446,8 @@
       "example": 50,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2032,
-      "end_line": 2040,
+      "start_line": 2188,
+      "end_line": 2196,
       "markdown": "- x\n  - a\n    b\n",
       "tree": {
         "content": [],
@@ -1472,8 +1472,8 @@
       "example": 51,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2047,
-      "end_line": 2053,
+      "start_line": 2203,
+      "end_line": 2209,
       "markdown": "- a\n\tb\n",
       "tree": {
         "content": [],
@@ -1491,8 +1491,8 @@
       "example": 52,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2063,
-      "end_line": 2069,
+      "start_line": 2219,
+      "end_line": 2225,
       "markdown": "- a\\\n  b\n",
       "tree": {
         "content": [],
@@ -1510,8 +1510,8 @@
       "example": 53,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2071,
-      "end_line": 2079,
+      "start_line": 2227,
+      "end_line": 2235,
       "markdown": "- x\n  - a\\\n    b\n",
       "tree": {
         "content": [],
@@ -1536,8 +1536,8 @@
       "example": 54,
       "section": "2.6",
       "heading": "The tree encoding used by examples",
-      "start_line": 2086,
-      "end_line": 2091,
+      "start_line": 2242,
+      "end_line": 2247,
       "markdown": "# café\n",
       "tree": {
         "content": [],
@@ -1550,6 +1550,294 @@
           }
         ]
       }
+    }
+  ],
+  "rejections": [
+    {
+      "rejection": 1,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1406,
+      "end_line": 1412,
+      "kind": "document",
+      "markdown": "- a\n\n  # h\n",
+      "rules": [
+        "S-1"
+      ]
+    },
+    {
+      "rejection": 2,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1417,
+      "end_line": 1423,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "a",
+            "content": [],
+            "children": [
+              {
+                "kind": "section",
+                "label": "h",
+                "content": [],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "rules": [
+        "S-1"
+      ]
+    },
+    {
+      "rejection": 3,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1430,
+      "end_line": 1442,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "section",
+            "label": "a",
+            "content": [],
+            "children": [
+              {
+                "kind": "section",
+                "label": "b",
+                "content": [],
+                "children": [
+                  {
+                    "kind": "section",
+                    "label": "c",
+                    "content": [],
+                    "children": [
+                      {
+                        "kind": "section",
+                        "label": "d",
+                        "content": [],
+                        "children": [
+                          {
+                            "kind": "section",
+                            "label": "e",
+                            "content": [],
+                            "children": [
+                              {
+                                "kind": "section",
+                                "label": "f",
+                                "content": [],
+                                "children": [
+                                  {
+                                    "kind": "section",
+                                    "label": "g",
+                                    "content": [],
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "rules": [
+        "S-2"
+      ]
+    },
+    {
+      "rejection": 4,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1451,
+      "end_line": 1457,
+      "kind": "tree",
+      "tree": {
+        "content": [
+          {
+            "block": "paragraph",
+            "source": "a"
+          },
+          {
+            "block": "front_matter",
+            "source": "---\ntitle: x\n---"
+          }
+        ],
+        "children": []
+      },
+      "rules": [
+        "S-4"
+      ]
+    },
+    {
+      "rejection": 5,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1468,
+      "end_line": 1476,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "a",
+            "ordinal": 1,
+            "delimiter": ".",
+            "content": [],
+            "children": []
+          },
+          {
+            "kind": "item",
+            "label": "b",
+            "ordinal": 5,
+            "delimiter": ".",
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-5"
+      ]
+    },
+    {
+      "rejection": 6,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1486,
+      "end_line": 1491,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "a",
+            "ordinal": 1,
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-6"
+      ]
+    },
+    {
+      "rejection": 7,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1496,
+      "end_line": 1502,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "a",
+            "ordinal": 1000000000,
+            "delimiter": ".",
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-6"
+      ]
+    },
+    {
+      "rejection": 8,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1509,
+      "end_line": 1514,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "1. Install",
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-7"
+      ]
+    },
+    {
+      "rejection": 9,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1519,
+      "end_line": 1524,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "item",
+            "label": "---",
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-7"
+      ]
+    },
+    {
+      "rejection": 10,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1532,
+      "end_line": 1538,
+      "kind": "document",
+      "markdown": "a  \nb\n===\n",
+      "rules": [
+        "S-8"
+      ]
+    },
+    {
+      "rejection": 11,
+      "section": "2.4",
+      "heading": "Well-formed trees",
+      "start_line": 1546,
+      "end_line": 1551,
+      "kind": "tree",
+      "tree": {
+        "content": [],
+        "children": [
+          {
+            "kind": "section",
+            "label": "a\nb",
+            "content": [],
+            "children": []
+          }
+        ]
+      },
+      "rules": [
+        "S-8"
+      ]
     }
   ]
 }

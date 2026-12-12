@@ -21,6 +21,33 @@
 //     <expected tree, as JSON>
 //     ```
 //
+// There are two further kinds, added by RFC 0114, whose expected side is not a
+// tree but the rule labels the case is written for, one per line. They say that
+// the input has no tree, which the bare kind has no way to say:
+//
+//     ```example non-conforming          input: a Markdown document
+//     <Markdown input>                   lifting it must not yield a tree
+//     .
+//     S-1
+//     ```
+//
+//     ```example not-well-formed         input: a tree, encoded as E-1..E-9 say
+//     <tree, as JSON>                    it must be rejected, and not projected
+//     .
+//     S-1
+//     ```
+//
+// These extract to a separate top-level `rejections` array with a counter of
+// its own, rather than into `examples`. Both are deliberate: a consumer reading
+// `markdown` and `tree` off every entry of `examples` would throw on a case that
+// has neither, and a shared counter would renumber every later test each time a
+// case was inserted above it. §1.4.1 makes that compatibility a requirement.
+//
+// The labels are a record of what the reference implementation reported, not a
+// requirement on an implementation: a case is satisfied by refusing the input,
+// whatever rule is named. RFC 0114's eleventh case is the reason — a correct
+// refusal reached through the wrong rule.
+//
 // The fence may use any number of backticks from three upwards, so that an
 // example containing a code fence can be wrapped in a longer one. The first
 // line consisting of exactly `.` separates input from expected output; a later
@@ -63,6 +90,14 @@ const HEADING = /^#{1,6}[ \t]+(?:([\d]+(?:\.[\d]+)*)\.?[ \t]+)?(.*?)[ \t]*$/
 const TAB = /→/g
 const SPACE = /␣/g
 
+// The two rejection kinds, and what their input side is. `document` carries
+// Markdown, `tree` carries a tree encoded as E-1 to E-9 say.
+const REJECTION_KINDS = {
+  'non-conforming': 'document',
+  'not-well-formed': 'tree',
+}
+const RULE = /^[LSPE]-\d+$/
+
 class ExtractionError extends Error {
   constructor(line, message) {
     super(`spec.md:${line}: ${message}`)
@@ -74,15 +109,18 @@ class ExtractionError extends Error {
  * Pull every `example` block out of a specification source.
  *
  * @param {string} text  contents of spec.md
- * @returns {Array<object>} one entry per example, in document order
+ * @returns {{examples: Array<object>, rejections: Array<object>}} each in
+ *   document order, with counters of their own
  */
 export function extract(text) {
   const lines = text.split(/\r?\n/)
   const examples = []
+  const rejections = []
 
   let section = null
   let heading = null
   let number = 0
+  let rejectionNumber = 0
 
   let i = 0
   while (i < lines.length) {
@@ -103,22 +141,27 @@ export function extract(text) {
     const startLine = i + 1
     const closer = new RegExp(`^\`{${backticks.length},}[ \\t]*$`)
 
+    const words = info.split(/[ \t]+/)
+    const flavour = words[0] === 'example' ? words.slice(1).join(' ') : null
+
     // A fence that is not an example is skipped whole, so that a block
     // demonstrating this format cannot be mistaken for an example itself.
-    if (info !== 'example') {
-      if (info.split(/[ \t]+/)[0] === 'example') {
-        throw new ExtractionError(
-          startLine,
-          `unrecognised example flavour \`${info}\`. Only a bare \`example\` ` +
-            `info string is defined; if the specification needs another kind ` +
-            `of example, the format has to be specified before it can be ` +
-            `extracted.`
-        )
-      }
+    if (flavour === null) {
       i += 1
       while (i < lines.length && !closer.test(lines[i])) i += 1
       i += 1
       continue
+    }
+
+    if (flavour !== '' && !(flavour in REJECTION_KINDS)) {
+      throw new ExtractionError(
+        startLine,
+        `unrecognised example flavour \`${info}\`. The defined info strings ` +
+          `are \`example\`, \`example non-conforming\` and ` +
+          `\`example not-well-formed\`; if the specification needs another ` +
+          `kind of example, the format has to be specified before it can be ` +
+          `extracted.`
+      )
     }
 
     const input = []
@@ -146,44 +189,112 @@ export function extract(text) {
     if (!seenSeparator) {
       throw new ExtractionError(
         startLine,
-        'example block has no `.` separator between input and expected tree'
+        flavour === ''
+          ? 'example block has no `.` separator between input and expected tree'
+          : 'example block has no `.` separator between the input and the ' +
+            'rules it is written for'
       )
     }
 
     const endLine = i + 1
+    const asMarkdown = () =>
+      input.length
+        ? input.join('\n').replace(TAB, '\t').replace(SPACE, ' ') + '\n'
+        : ''
 
-    let tree
-    try {
-      tree = JSON.parse(expected.join('\n'))
-    } catch (cause) {
-      throw new ExtractionError(
-        startLine,
-        `expected tree is not valid JSON — ${cause.message}`
-      )
+    if (flavour === '') {
+      let tree
+      try {
+        tree = JSON.parse(expected.join('\n'))
+      } catch (cause) {
+        throw new ExtractionError(
+          startLine,
+          `expected tree is not valid JSON — ${cause.message}`
+        )
+      }
+
+      number += 1
+      examples.push({
+        example: number,
+        section,
+        heading,
+        start_line: startLine,
+        end_line: endLine,
+        markdown: asMarkdown(),
+        tree,
+      })
+
+      i += 1
+      continue
     }
 
-    number += 1
-    examples.push({
-      example: number,
+    // A rejection case. Its expected side is rule labels, not a tree, and the
+    // input side is whichever of the two the kind says.
+    const kind = REJECTION_KINDS[flavour]
+    const rules = expected.map((l) => l.trim()).filter(Boolean)
+
+    if (!rules.length) {
+      throw new ExtractionError(
+        startLine,
+        'rejection example names no rule after the `.` separator'
+      )
+    }
+    for (const rule of rules) {
+      if (!RULE.test(rule)) {
+        throw new ExtractionError(
+          startLine,
+          `\`${rule}\` is not a rule label. A rejection example lists one ` +
+            `label per line after the separator, such as \`S-1\`.`
+        )
+      }
+    }
+
+    const entry = {
+      rejection: (rejectionNumber += 1),
       section,
       heading,
       start_line: startLine,
       end_line: endLine,
-      markdown: input.length ? input.join('\n').replace(TAB, '\t').replace(SPACE, ' ') + '\n' : '',
-      tree,
-    })
+      kind,
+    }
+
+    if (kind === 'document') {
+      if (!input.length) {
+        throw new ExtractionError(
+          startLine,
+          'rejection example has no document before the `.` separator'
+        )
+      }
+      entry.markdown = asMarkdown()
+    } else {
+      try {
+        entry.tree = JSON.parse(input.join('\n'))
+      } catch (cause) {
+        throw new ExtractionError(
+          startLine,
+          `the tree to be rejected is not valid JSON — ${cause.message}`
+        )
+      }
+    }
+
+    entry.rules = rules
+    rejections.push(entry)
 
     i += 1
   }
 
-  return examples
+  return { examples, rejections }
 }
 
-/** Serialise the suite exactly as it is committed — stable and newline-terminated. */
-export function serialise(examples) {
+/**
+ * Serialise the suite exactly as it is committed — stable and
+ * newline-terminated. `rejections` is always present, empty or not, so that a
+ * consumer never has to tell "no cases" from "an older suite".
+ */
+export function serialise({ examples, rejections }) {
   return (
     JSON.stringify(
-      { _comment: NOTICE, source: 'spec.md', examples },
+      { _comment: NOTICE, source: 'spec.md', examples, rejections },
       null,
       2
     ) + '\n'
@@ -210,12 +321,17 @@ function main(argv) {
     throw error
   }
 
-  const count = JSON.parse(generated).examples.length
+  const suite = JSON.parse(generated)
+  const count =
+    `${suite.examples.length} examples` +
+    (suite.rejections.length
+      ? `, ${suite.rejections.length} rejection cases`
+      : '')
 
   if (!check) {
     mkdirSync(dirname(TARGET), { recursive: true })
     writeFileSync(TARGET, generated)
-    console.log(`examples/examples.json ← spec.md (${count} examples)`)
+    console.log(`examples/examples.json ← spec.md (${count})`)
     return 0
   }
 
@@ -248,7 +364,7 @@ function main(argv) {
     return 1
   }
 
-  console.log(`examples/examples.json is up to date (${count} examples)`)
+  console.log(`examples/examples.json is up to date (${count})`)
   return 0
 }
 
