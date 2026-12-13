@@ -53,6 +53,78 @@ tests or how a rule is read.
   Normative ([`GOVERNANCE.md` §3](GOVERNANCE.md#3-classes-of-change)): it adds
   requirements and withdraws none, so nothing that conformed stops conforming.
 
+- **`L-15`, two kinds of rejection example, and eleven cases.** RFC
+  [0114](rfcs/0114-rejection-examples.md), accepted 2026-12-10 and landed
+  2026-12-13. `L-15` says an **L1** implementation MUST NOT assign a tree to a
+  document that is not a conforming document, which is `S-3`'s requirement for
+  the other direction; the pair is printed together at the end of §2.4 and the
+  suite can now test both. **Rules go from 48 to 49** — `L` 15, `S` 8, `P` 12,
+  `E` 10, `X` 4.
+
+  **`L-15` is scoped to L1 and `S-3` is not, deliberately**, and §2.4 now says
+  why: §1.2.4 makes every existing Markdown reader an L0 implementation
+  *without modification*, `S-3` never reaches one because an L0 implementation
+  is never handed a tree, and an unscoped `L-15` would require a renderer to
+  refuse to render — which fails L0, and §1.2.4 sends a requirement that fails
+  L0 to §1.4.1 with it.
+
+  **Two example kinds, because a positive example cannot say "and there is no
+  tree."** `example non-conforming` carries a Markdown document, `example
+  not-well-formed` carries a tree encoded as `E-1` to `E-10` say, and after the
+  `.` separator each lists the rule labels it was written for instead of an
+  expected tree. No `E` rule is added: §2.6's rules are the tree encoding, which
+  `not-well-formed` reuses unchanged, and the example *syntax* has never been
+  normative here for the bare kind either.
+
+  **They extract to a `rejections` array of their own**, beside `examples` and
+  on a separate counter. Both are forced by §1.4.1: a consumer reading
+  `markdown` and `tree` off every entry of `examples` would throw on a case that
+  has neither, and a shared counter would renumber every later test each time a
+  case was inserted above it.
+
+  **The eleven cases sit beside the rules they exercise in §2.4**, two from
+  documents and nine from trees, and every one was run against the reference
+  implementation at `f77926c` before it was written down: all eleven are
+  refused, projection is refused on all nine trees, and ten report the rule the
+  case names. **The eleventh does not** — a `section` label holding a line feed
+  is refused through `S-7` where the case is written for `S-8`, a correct
+  verdict reached through a rule §2.4 says is read later. That one case is why
+  `rules` is documented as a record of what a refusal was observed to report
+  rather than as a requirement: a case is satisfied by refusing the input,
+  whatever rule is named, or none. `S-3` and `L-15` get no case of their own,
+  because they are the rules that say *refuse* and all eleven test one of them —
+  so the coverage count over §2.4's nine rules reads 7, by design.
+
+  **§2.4.1's last paragraph is gone, because the first case made it false.** It
+  had read *"No example is given for any rule in this section"*, and recorded in
+  its place is what measurement found: `S-1` and `S-8` are reachable from a
+  document and are now cases of that kind, `S-2`, `S-4`, `S-5` and `S-6` cannot
+  be reached by any Markdown input at all, and `S-7` is given tree cases only.
+  The rewrite deliberately does **not** repeat RFC 0114's claim that no document
+  reaches `S-7` — that RFC's own decision recorded a document that does, found
+  by re-measuring on the day it was accepted, and it gets there through a term
+  §1.3 does not define yet (RFC
+  [0130](rfcs/0130-whitespace-denotation.md), filed 2026-12-10).
+
+  **[`examples/README.md`](examples/README.md) is new**, and is the obligation
+  RFC 0114's unresolved question 2 accepted in place of making the suite's
+  format normative: it specifies the artifact a consumer reads — the top-level
+  members, both arrays, every field of both, and the separator — and says that
+  it is not normative and moves to the `conformance` repository when that
+  exists.
+
+  **The positive suite is untouched.**
+  [`examples/examples.json`](examples/examples.json) still holds **54**
+  examples, every `markdown` and `tree` byte-identical to `v0.1.1`; what is new
+  is the `rejections` array with 11 entries. The extractor refused an
+  unrecognised flavour before this change and now knows exactly three info
+  strings; its tests go from 18 to 29.
+
+  Normative ([`GOVERNANCE.md` §3](GOVERNANCE.md#3-classes-of-change)): `L-15`
+  adds a requirement and withdraws none, and no document's conformance changes —
+  an implementation that already refuses what §2.4 turns away alters nothing.
+  What changes is that the suite can tell whether it does.
+
 ### Changed
 
 - **`spec.md` says 0.1.1, which is what 0.1.1 shipped claiming not to be.**

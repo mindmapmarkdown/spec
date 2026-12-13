@@ -4,7 +4,7 @@
 |---|---|
 | **Version** | 0.1.1 |
 | **Status** | Draft |
-| **Last updated** | 2026-12-03 |
+| **Last updated** | 2026-12-13 |
 | **Latest text** | <https://github.com/mindmapmarkdown/spec/blob/main/spec.md> |
 | **Licence** | CC-BY-4.0 (see [`LICENSE`](LICENSE)) |
 
@@ -1400,24 +1400,155 @@ node that contains the list rather than from the document (L-7):
 
 **S-1.** A `section` MUST NOT have an `item` ancestor.
 
+*(Informative)* A document can reach S-1, and this is the one §2.4.1 writes out
+in prose. It is valid CommonMark, and it has no tree:
+
+````example non-conforming
+- a
+
+  # h
+.
+S-1
+````
+
+*(Informative)* The same shape constructed rather than written is a tree S-3
+turns away:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"a","content":[],"children":[
+    {"kind":"section","label":"h","content":[],"children":[]}]}]}
+.
+S-1
+````
+
 **S-2.** A `section` MUST NOT be at a depth greater than 6.
+
+*(Informative)* Depth is nesting (L-5) and ATX headings stop at six, so no
+document denotes a seventh level and the case exists only as a tree:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"section","label":"a","content":[],"children":[
+    {"kind":"section","label":"b","content":[],"children":[
+      {"kind":"section","label":"c","content":[],"children":[
+        {"kind":"section","label":"d","content":[],"children":[
+          {"kind":"section","label":"e","content":[],"children":[
+            {"kind":"section","label":"f","content":[],"children":[
+              {"kind":"section","label":"g","content":[],"children":[]}
+            ]}]}]}]}]}]}]}
+.
+S-2
+````
 
 **S-4.** A `front_matter` entry MUST be the first entry of the root's `content`,
 and MUST NOT appear anywhere else in a tree.
+
+*(Informative)* Front matter is positional (L-10), so the same three lines
+anywhere else in a document are a thematic break and a setext heading. Only a
+tree can put the entry in second place:
+
+````example not-well-formed
+{"content":[
+  {"block":"paragraph","source":"a"},
+  {"block":"front_matter","source":"---\ntitle: x\n---"}],"children":[]}
+.
+S-4
+````
 
 **S-5.** Among consecutive sibling items, an ordered item whose delimiter equals
 the previous item's, and whose ordinal is not one more than the previous item's,
 **restarts** the list. For every restart, the deepest last descendant of the
 previous item MUST have non-empty content.
 
+*(Informative)* A restart needs an interrupting block, and L-3 makes that block
+the content of the node just before the second list, so a document's tree
+satisfies S-5 by construction. The tree that does not:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"a","ordinal":1,"delimiter":".","content":[],
+   "children":[]},
+  {"kind":"item","label":"b","ordinal":5,"delimiter":".","content":[],
+   "children":[]}]}
+.
+S-5
+````
+
 **S-6.** `ordinal` and `delimiter` MUST appear together, and only on items. An
 ordinal MUST be a non-negative integer, and a delimiter MUST be `.` or `)`. An
 item that begins a list — one that does not continue the item before it — MUST
 have an ordinal of at most 999999999.
 
+*(Informative)* The two are one thing, and E-2 counts a node's members, so only
+a tree can carry one without the other:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"a","ordinal":1,"content":[],"children":[]}]}
+.
+S-6
+````
+
+*(Informative)* The bound is CommonMark's — `1000000000.` is a paragraph rather
+than a list marker — so no document crosses it either:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"a","ordinal":1000000000,"delimiter":".",
+   "content":[],"children":[]}]}
+.
+S-6
+````
+
 **S-7.** Lifting a tree's canonical projection MUST yield that tree.
 
+*(Informative)* Two rows of §2.4.1's table, as cases. An item labelled
+`1. Install` projects to `- 1. Install`, which lifts to an ordered item:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"1. Install","content":[],"children":[]}]}
+.
+S-7
+````
+
+*(Informative)* And an item labelled `---` projects to `- ---`, which is a
+thematic break:
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"item","label":"---","content":[],"children":[]}]}
+.
+S-7
+````
+
 **S-8.** A `section`'s `label` MUST NOT contain a line feed.
+
+*(Informative)* S-8 is the second rule in this section a document reaches. A
+setext heading whose first line ends in two spaces carries a hard break, which
+E-4 does not fold:
+
+````example non-conforming
+a␣␣
+b
+===
+.
+S-8
+````
+
+*(Informative)* And as a tree. Measured, the reference implementation refuses
+this one citing S-7 rather than S-8 — a correct verdict reached through a rule
+the ordering below says is read later. That is why the labels in these cases are
+a record of what a refusal was observed to report, and not a requirement: a case
+is satisfied by refusing the input, whatever rule is named, or none.
+
+````example not-well-formed
+{"content":[],"children":[
+  {"kind":"section","label":"a\nb","content":[],"children":[]}]}
+.
+S-8
+````
 
 A tree satisfying S-1, S-2, S-4, S-5, S-6, S-7, and S-8 is **well-formed**. S-7
 is read only for a tree that satisfies the other six; a tree that fails one of
@@ -1425,11 +1556,27 @@ them is not well-formed, whatever its projection would do. *Yield that tree*
 means equal under E-7.
 
 *(Informative)* A document whose tree would not be well-formed is not a
-conforming document (§1.2.3), and lift assigns it no tree. A tree constructed
-programmatically can fail to be well-formed; S-3 applies to it.
+conforming document (§1.2.3), and L-15 is what requires lift to assign it no
+tree. A tree constructed programmatically can fail to be well-formed; S-3
+applies to it.
+
+**L-15.** An **L1** implementation MUST NOT assign a tree to a document that is
+not a conforming document (§1.2.3).
 
 **S-3.** An implementation MUST reject a tree that is not well-formed, and MUST
 NOT project it by coercing the offending nodes to `item`.
+
+*(Informative)* L-15 and S-3 are the same requirement in the two directions —
+L-15 for a document an implementation is given, S-3 for a tree it is handed —
+and how either refusal is reported is outside this specification (§1.1.2).
+
+*(Informative)* **L-15 is scoped to L1 and S-3 is not, deliberately.** An L0
+implementation is every existing Markdown reader, editor, renderer, and diff
+tool, *without modification* (§1.2.4). S-3 never reaches one, because an L0
+implementation is never handed a tree. An unscoped L-15 would reach all of them
+and require a renderer to refuse to render — which fails L0, and §1.2.4 says a
+proposed requirement that fails L0 fails §1.4.1 with it. The asymmetry is what
+keeps the rule inside L0's promise.
 
 #### 2.4.1 Why a tree must be well-formed, and what that turns away *(Informative)*
 
@@ -1517,11 +1664,20 @@ How a label is displayed or edited is outside this specification (§1.1.2). An
 editor can let someone type `1. Install`, show it that way, and hold
 `1\. Install` in the tree.
 
-**No example is given for any rule in this section.** The suite is a list of
-documents, and a document these rules turn away has no tree to write down. That
-gap is recorded rather than papered over; §1.4.3 asks for mechanically decidable
-conformance, and these rules are decidable — one projection, one lift, and one
-E-7 comparison — without the suite being able to state a case.
+**Two of these rules have a document case, and the rest have tree cases.** A
+document reaches S-1 — `- a` followed by `␣␣# h`, which is the case above and
+the paragraph above that — and S-8, through a setext heading carrying a hard
+break. For S-2, S-4, S-5, and S-6 no document can reach the rule at all: depth
+is nesting (L-5) and ATX stops at six, front matter is positional (L-10), a
+restart needs an interrupting block and L-3 makes that block the preceding
+node's content, and `1000000000.` is a paragraph rather than a list marker.
+S-7 is given tree cases only; a document that reaches it does exist, but it
+gets there through a term defined elsewhere rather than through anything S-7
+says, so that case belongs with the term. S-3 and L-15 need no case of their
+own, because they are the rules that say *refuse* and every case above tests
+one of them. §1.4.3 asks for mechanically decidable conformance, and these
+rules are decidable — one projection, one lift, and one E-7 comparison — and
+the suite can now state the cases as well.
 
 ### 2.5 Canonical projection
 
@@ -2100,11 +2256,39 @@ the same reason.
 *(Informative)* Identity is not encoded, and this specification does not define
 it; see §1.1.2 and [RFC 0016](rfcs/0016-remove-node-identity.md).
 
+*(Informative)* **Two further kinds of example say that an input has no tree.**
+A bare `example` block pairs an input with the tree it lifts to, which is no way
+to state a case for a rule whose outcome is a refusal. A block whose info string
+is `example non-conforming` carries a Markdown document that L-15 requires lift
+to assign no tree; one whose info string is `example not-well-formed` carries a
+tree, encoded exactly as E-1 to E-9 say, that S-3 requires an implementation to
+reject and not to project. In both, the `.` separator is followed by the rule
+labels the case was written for, one per line, rather than by an expected tree.
+§2.4 holds every case of both kinds.
+
+*(Informative)* **Those labels are a record, not a requirement.** A case is
+satisfied by refusing the input; an implementation may report any rule, or none.
+The last case in §2.4 is why — measured, the reference implementation refuses it
+through S-7, where the rule it is written for is S-8.
+
+*(Informative)* No E-rule is added for either kind, and that is a choice
+rather than an omission. §2.6's rules are about the tree encoding, and
+`not-well-formed` reuses them unchanged; what is new is which trees appear and
+what is expected of them. The example syntax itself — the `example` info
+string, the `.` separator, `→` and `␣` — has never been normative here for the
+bare kind either. It lives in `tools/extract-examples.mjs` and
+[`CONTRIBUTING.md` §6](CONTRIBUTING.md), and making the new kinds normative
+while the old one is not would put the suite's own format in two registers.
+
 *(Informative)* The examples in this chapter are extracted into
 `examples/examples.json` by `tools/extract-examples.mjs`, and that file is the
-conformance suite for lift. Projection is checked the other way round — a tree
-in, a document out, compared byte for byte — and mutual inversion by composing
-the two.
+conformance suite for lift; [`examples/README.md`](examples/README.md) describes
+its shape. The rejection cases extract to a `rejections` array of their own,
+beside `examples` and counted separately, so that a consumer reading `markdown`
+and `tree` off every example keeps working (§1.4.1) and so that inserting a case
+renumbers no test. Projection is checked the other way round — a tree in, a
+document out, compared byte for byte — and mutual inversion by composing the
+two.
 
 ### 2.7 Effect on round-trip
 
