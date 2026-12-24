@@ -6,7 +6,7 @@ normative force, and the decision recorded below is made against this file.
 
 | | |
 |---|---|
-| **Status** | Draft |
+| **Status** | Accepted |
 | **Class** | Normative |
 | **Author(s)** | `정제영 <ok@baro.pro>` |
 | **Created** | 2026-12-10 |
@@ -404,3 +404,149 @@ trims that CommonMark does not treat as whitespace in any sense. Whether a
 definition, and no measured document contains one.
 
 ## Decision and rationale
+
+**Accepted**, by lazy consensus at the end of the fourteen-day period this RFC
+announced when it was filed on 2026-12-10. The period ends **2026-12-24** and
+this decision is written the same day, so there is one date to record and not
+two. [`GOVERNANCE.md` §4](../GOVERNANCE.md#4-decision-making) accepts a proposal
+with no unresolved objection *"after its comment period"* and says *"silence is
+assent"*, so the acceptance happens on the closing day by the rule's own terms.
+Every number below was taken on that day.
+
+**Nobody wrote, and the proposal did not move.** [Pull request
+130](https://github.com/mindmapmarkdown/spec/pull/130), the discussion this RFC
+names, carries zero comments and zero reviews. The only issue opened in the
+fourteen days is [129](https://github.com/mindmapmarkdown/spec/issues/129), by
+the maintainer, about [`VERSIONING.md`
+§5](../VERSIONING.md#5-what-10-would-mean) condition 3. This file has one commit
+before this one, `cd927f4`, which filed it. With no revision there is nothing to
+ask of the period, neither the re-run RFC [0114](0114-rejection-examples.md)
+needed nor the additive exception RFC [0117](0117-phase-trigger-level.md) used.
+
+### Why this outcome
+
+**The narrow set is the only one the existing rules already agree with.** This
+RFC rested that on `E-10`'s arithmetic, which names the tab and no other
+character. `L-10` says it more plainly, and this RFC did not cite it: front
+matter is recorded with *"each line's trailing spaces and tabs removed"*. A line
+of front matter ending in `<U+00A0>` therefore keeps it. Under a wide reading
+`P-8` would forbid the line `L-10` has just recorded, and the document would
+have no canonical projection. Under this definition the two rules name the same
+two characters, and measured today that document round-trips byte for byte.
+
+**The alternatives fail on the measurement, not on taste.** Doing nothing leaves
+the losses below in place where `S-7` cannot see them. CommonMark's *Unicode
+whitespace character* deletes a no-break space the author typed, and has the
+collision with `L-10` just described. The host language's trim is not one set:
+JavaScript's removes U+FEFF and Python's does not, and Python's removes five
+characters JavaScript's keeps. Five local definitions would have been one short,
+as the next section shows. Forbidding the characters rejects ordinary documents
+containing U+3000.
+
+**It costs the suite nothing.** None of the 54 examples and 11 rejection cases
+contains a character the candidate sets disagree about.
+
+### Measured again on the day, not quoted
+
+Against `spec.md` at `f302dbc`, and `mindmapmd` at `9f9a3cc` with `commonmark`
+0.31.2. `mindmapmd`'s `src/` is unchanged since the `f77926c` this RFC measured,
+and [`mindmapmd` 34](https://github.com/mindmapmarkdown/mindmapmd/issues/34) is
+still open.
+
+**RFC 0114's landing added no use of the word.** `spec.md` holds 29 occurrences
+of `whitespace`, as it did when this RFC was filed, on the same lines of text.
+
+**The character sets are as tabulated.** JavaScript's `.trim()` removes 25 code
+points: 23 more than *space or tab*, 8 more than `Zs`, 4 more than *Unicode
+whitespace character*. Python's `str.strip()` removes 29, taken on Node 24.16.0
+and Python 3.14.4.
+
+**All six documents behave as recorded.** `- <U+00A0>x`, `- x<U+00A0>`,
+`- <U+FEFF>x` and `- <U+2003>x` still lose the character in silence, `<U+00A0>h`
+still round-trips, and `- <U+00A0>` is still refused citing `S-7`.
+
+**The narrow trim was tried, not only argued for.** In a scratch copy of
+`mindmapmd` with every `.trim()` in `src/lift.js` narrowed to a space or a tab,
+the first four documents round-trip byte for byte, all 325 of its tests pass,
+and all 54 examples lift to their recorded trees.
+
+### What re-measuring found that this RFC did not
+
+None of this changes the definition. Each item corrects something said above,
+and the sentences it corrects are left as filed.
+
+**`E-10` uses the word three times, not twice.** Its opening sentence, *"no line
+of it keeps more leading whitespace than its first line gave up"*, is normative
+and is missing from the *Motivation* table. It states the bound that the counted
+sentence then computes, so there are five operations and **six** occurrences.
+The definition reaches the sixth without an edit, which is the argument for one
+definition made once more by this RFC's own count.
+
+**The suite can carry a trailing space today.** *Worked examples*, *How it is
+tested* and *Unresolved questions* all say it cannot. It has been able to since
+`6d1025c` on 2026-08-26: `tools/extract-examples.mjs` turns `␣` (U+2423) into a
+space, §2.6 documents the convention, and §2.2 has an example whose paragraph
+ends in two of them. The gap itself is real. With the trailing trim of a label
+removed from the scratch copy, all 54 examples still pass. What is missing is an
+example, not machinery.
+
+**Narrowing the trim does not repair `- <U+00A0>`.** *Interaction with existing
+text* gives narrowing `labelOf` as the fix, and says the sixth document then
+stops reaching `S-7`. The tree it describes is the right one: CommonMark's blank
+line holds only spaces or tabs, so this line opens a paragraph and the item is
+labelled `<U+00A0>`. But in the scratch copy it is still refused, with the same
+message. `commonmark.js` empties that paragraph with its own `.trim()`, and
+`lift` then reads the line as a link reference definition. `mindmapmd` 34 had
+already recorded this as a second, independent cause.
+
+**CommonMark has a fourth *spaces or tabs* trim.** A setext heading's raw
+content (§4.3) is formed by *"removing initial and final spaces or tabs"*, and
+this RFC says *"all three"*. The assignment by purpose holds: no trim there uses
+the wide class. The informative paragraph proposed for §1.3 repeats the
+miscount, so it must not land as written.
+
+**Two smaller corrections.** `labelOf` trims in three places, lines 386, 388 and
+394, so `src/lift.js` has four wide trims in two functions, and headings lose
+the character as items do. And the narrowness of `trimLines` is not why
+`<U+00A0>h` survives: `trimLines` touches only the end of a line, and nothing
+trims the start of a `source`. The document that shows its narrowness is
+`h<U+00A0>`, which also round-trips.
+
+### What landing this requires in `spec.md`
+
+- §1.3 gains **whitespace** as its first entry, word for word as *The
+  definition* gives it.
+- The informative paragraph follows it, corrected to count the setext heading
+  among CommonMark's *spaces or tabs* trims.
+- §2.6 gains the two examples of *Worked examples* beside `E-4`, with the real
+  code point in the Markdown half and `\u00a0` in the JSON half.
+- §2.6 gains the third example that section deferred, written `- x␣` and lifting
+  to the label `x`.
+- None of the six normative occurrences is edited.
+- `examples/examples.json` is regenerated, going from 54 examples to 57, and
+  `CHANGELOG.md` gains an entry under `## Unreleased`.
+
+That landing is a separate change, graded on its own. It is Normative, this
+document is the RFC it requires, and
+[spec#124](https://github.com/mindmapmarkdown/spec/issues/124) closes with it.
+The reference implementation will fail the first two of the three examples until
+`mindmapmd` 34 is fixed; it vendors its copies of the suite, so nothing there
+breaks before those are updated.
+
+### The questions this decision leaves open
+
+**The trailing-space example is no longer one of them.** It moves to the landing
+list above.
+
+**Whether `commonmark.js` should be reported upstream.** Still open, and it now
+matters more: its trim is what keeps `- <U+00A0>` refused after the narrowing.
+It was not checked against `cmark` today either, so the reason for not filing on
+one port stands.
+
+**Whether `- <U+00A0>` should itself be an example.** New today. It is the one
+measured document that narrowing the trim leaves wrong, so it separates
+implementations the three examples above do not. This RFC did not propose it,
+and the landing can weigh it.
+
+**Whether a document may contain U+000B, U+2028 or U+2029.** Unchanged. It is a
+question about §1.3's **document**, and nothing here waits on it.
