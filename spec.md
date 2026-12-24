@@ -4,7 +4,7 @@
 |---|---|
 | **Version** | 0.1.1 |
 | **Status** | Draft |
-| **Last updated** | 2026-12-13 |
+| **Last updated** | 2026-12-24 |
 | **Latest text** | <https://github.com/mindmapmarkdown/spec/blob/main/spec.md> |
 | **Licence** | CC-BY-4.0 (see [`LICENSE`](LICENSE)) |
 
@@ -227,6 +227,21 @@ a term defined after it. A term printed in **bold** at the start of a paragraph
 is being defined there; elsewhere, defined terms are used in their ordinary
 type. The last two entries are pointers rather than definitions — both terms are
 defined in §1.2, above.
+
+**whitespace** — A space (U+0020) or a tab (U+0009), and no other character.
+Where this specification trims, forbids, measures, or tests whitespace, it
+means those two characters and no others.
+
+*(Informative)* CommonMark defines a wider class, *Unicode whitespace
+character* — the Unicode `Zs` category plus tab, line feed, form feed and
+carriage return — and uses it for inline delimiter flanking, where the question
+is what a reader sees as a word boundary. Its four trimming rules, for a
+paragraph's raw content, an ATX heading's raw contents, a setext heading's raw
+content, and a fenced block's info string, all say *spaces or tabs*. This
+definition is that same choice, so that no rule here reaches wider than the
+substrate it reads. A host language's own trim is not a substitute for it:
+JavaScript's `String.prototype.trim()` removes U+FEFF and Python's
+`str.strip()` does not, and both remove the whole `Zs` category.
 
 **document** — A sequence of Unicode code points forming a valid CommonMark
 document, whose line endings are the three CommonMark defines and which lift
@@ -2252,6 +2267,54 @@ editor: `→` (U+2192) is a tab, and `␣` (U+2423) is a space. They are a
 convention of this document rather than of the suite — `examples/examples.json`
 carries the real characters. CommonMark’s own specification uses the first for
 the same reason.
+
+*(Informative)* **Whitespace is a space or a tab, and every other space-like
+character is content** (§1.3). E-4 trims whitespace from a label, so a
+non-breaking space is kept wherever it sits. The four examples below carry
+U+00A0 literally in their Markdown, because no convention character stands for
+it; each JSON half spells it `\u00a0`, where a reader can see it. Here it
+begins the label:
+
+````example
+-  x
+.
+{"content":[],"children":[
+  {"kind":"item","label":"\u00a0x","content":[],"children":[]}]}
+````
+
+*(Informative)* It survives at the end of a line, where a space would not: P-8
+forbids a line ending in whitespace and E-10 forbids a recorded string's line
+ending in one, and neither reaches U+00A0. This document is canonical.
+
+````example
+- x 
+.
+{"content":[],"children":[
+  {"kind":"item","label":"x\u00a0","content":[],"children":[]}]}
+````
+
+*(Informative)* A space in that same place is removed, which is the other half
+of the one rule. That makes the document below conforming and not canonical —
+projection writes `- x` — and it settles on the first round trip. The space is
+written `␣` by the convention above:
+
+````example
+- x␣
+.
+{"content":[],"children":[
+  {"kind":"item","label":"x","content":[],"children":[]}]}
+````
+
+*(Informative)* And a line holding one non-breaking space is not a blank line,
+because a blank line holds only whitespace. So this item has a label, where a
+bare marker — or a marker and a space — gives the empty one:
+
+````example
+-  
+.
+{"content":[],"children":[
+  {"kind":"item","label":"\u00a0","content":[],"children":[]}]}
+````
 
 *(Informative)* Identity is not encoded, and this specification does not define
 it; see §1.1.2 and [RFC 0016](rfcs/0016-remove-node-identity.md).

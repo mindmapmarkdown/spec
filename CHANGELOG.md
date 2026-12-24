@@ -125,6 +125,55 @@ tests or how a rule is read.
   an implementation that already refuses what §2.4 turns away alters nothing.
   What changes is that the suite can tell whether it does.
 
+- **`whitespace` is a space or a tab, and §1.3 now says so.** RFC
+  [0130](rfcs/0130-whitespace-denotation.md), accepted 2026-12-24 and landed the
+  same day. The word is used normatively in **six** places across five
+  operations — `L-11`'s info-string trim, `E-4`'s label trim, `E-10`'s leading
+  arithmetic and the bound it computes, `E-10`'s trailing prohibition, and
+  `P-8`'s — and **none of them is edited**. The definition is the whole
+  change: a non-breaking space, a zero-width no-break space, an em space and
+  every other Unicode space character are ordinary content. They are kept in a
+  `label`, they do not make a line "end in whitespace", and they are not
+  trimmed.
+  [#124](https://github.com/mindmapmarkdown/spec/issues/124) closes with this.
+
+  **The informative paragraph beside it lands corrected.** RFC 0130 proposed it
+  saying CommonMark has *three* trimming rules that read *spaces or tabs*; there
+  are **four**, because a setext heading's raw content (CommonMark §4.3) is
+  formed by *"removing initial and final spaces or tabs"* too. The RFC's own
+  decision found this when it re-measured on its closing day and said the
+  paragraph must not land as written. The assignment by purpose is unchanged —
+  no CommonMark trim uses the wide class, and the wide class is used for inline
+  delimiter flanking, where the question is what a reader sees as a word
+  boundary.
+
+  **§2.6 gains four examples, where the RFC listed three.** The fourth, `-` and
+  a lone U+00A0, is the question RFC 0130's decision left open for this landing
+  to weigh, and it is taken because it states something the other three do not:
+  a line holding one non-breaking space is **not a blank line**, so the item has
+  that label rather than the empty one a bare marker gives — it reaches `P-7`,
+  not just `E-4`. The other three are a label beginning with U+00A0, a line
+  **ending** in one, which `P-8` and `E-10` do not forbid, and the trailing
+  **space** that is removed, written `␣`. That third document is conforming and
+  not canonical, and settles on the first round trip. RFC 0130 recorded the
+  trailing-space case as something the suite could not carry; it has been able
+  to since 2026-08-26, which the acceptance also corrected.
+
+  **The suite goes from 54 examples to 58**, the 11 rejection cases unchanged,
+  and no rule is added or renumbered — `L` 15, `S` 8, `P` 12, `E` 10, `X` 4,
+  **49**. The three examples carrying U+00A0 are the first in this suite that
+  the reference implementation fails: measured at `mindmapmd` `b18d2f0`, it
+  passes **55 of 58** and fails exactly those three, two because its label trim
+  is the host language's and one because its CommonMark port empties the
+  paragraph and the line is then read as a link reference definition. Both
+  causes are
+  [`mindmapmd` 34](https://github.com/mindmapmarkdown/mindmapmd/issues/34), and
+  neither is new.
+
+  Normative ([`GOVERNANCE.md` §3](GOVERNANCE.md#3-classes-of-change)): a
+  document whose label ends in U+00A0 had no settled reading and now has one,
+  and an implementation that trims the wide class stops conforming.
+
 ### Changed
 
 - **`spec.md` says 0.1.1, which is what 0.1.1 shipped claiming not to be.**
