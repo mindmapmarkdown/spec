@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | 0.1.1 |
+| **Version** | 0.2.0 |
 | **Status** | Draft |
-| **Last updated** | 2026-12-24 |
+| **Last updated** | 2026-12-29 |
 | **Latest text** | <https://github.com/mindmapmarkdown/spec/blob/main/spec.md> |
 | **Licence** | CC-BY-4.0 (see [`LICENSE`](LICENSE)) |
 

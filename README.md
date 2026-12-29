@@ -13,13 +13,13 @@ what the project is and why it exists, start at
 [the organisation page](https://github.com/mindmapmarkdown). If you are here to
 read the specification, implement it, or argue with it, this page is the map.
 
-> **⚠ Draft — released as 0.1.1 on 2026-11-17.**
+> **⚠ Draft — released as 0.2.0 on 2026-12-29.**
 >
-> [`spec.md`](spec.md) contains **Chapters 1 and 2** — scope, conformance and
+> [`spec.md`](spec.md) contains **Chapters 1, 2 and 3** — scope, conformance and
 > terminology, then the rules that decide which tree a document denotes and
-> which document a tree denotes. That is enough to build a reader and a writer
-> against. **Diff, merge, and subtree exchange are not written.** The version
-> number names one state of the specification and its suite, so that an
+> which document a tree denotes, then subtree exchange. The first two are enough
+> to build a reader and a writer against. **Diff and merge are not written.** The
+> version number names one state of the specification and its suite, so that an
 > implementation can say what it built against; below 1.0 it promises no
 > stability ([`VERSIONING.md` §3](VERSIONING.md#3-before-10)). Requirements will
 > change.
@@ -77,13 +77,13 @@ of claim and are not interchangeable.
 
 | Path | Contents | |
 |---|---|---|
-| [`spec.md`](spec.md) | The specification, with its normative examples written inline | Chapters 1–2 |
-| [`examples/examples.json`](examples/examples.json) | Conformance test cases, **generated** from the examples in `spec.md` and never hand-edited | 54 examples |
+| [`spec.md`](spec.md) | The specification, with its normative examples written inline | Chapters 1–3 |
+| [`examples/examples.json`](examples/examples.json) | Conformance test cases, **generated** from the examples in `spec.md` and never hand-edited | 58 examples, 11 rejection cases |
 | [`rfcs/`](rfcs/) | Proposals for normative change, including rejected ones | |
 | [`docs/`](docs/) | Informative material — an [overview](docs/overview.md) of how the pieces fit together, a [glossary](docs/glossary.md), a guide to [reading a worked example](docs/reading-examples.md), [how languages are handled](docs/i18n.md), and a design exploration of [node correspondence](docs/l2-correspondence.md) | |
 | [`tools/`](tools/) | The generator that extracts `examples.json`, the link checker, and their tests | |
 | [`VERSIONING.md`](VERSIONING.md) | What a version number means, when it changes, and what 1.0 would require | |
-| [`CHANGELOG.md`](CHANGELOG.md) | What changed, and in which release | 0.1.1 — 2026-11-17 |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed, and in which release | 0.2.0 — 2026-12-29 |
 
 The generated-not-written rule for `examples.json` is the point of the
 arrangement: the specification and its test suite are the same source, so they
@@ -95,11 +95,11 @@ mechanism, more than the prose, that made CommonMark usable.
 
 **L0 and L1 can now be implemented.** Chapter 2 says which tree a document
 denotes and which document a tree denotes, so a reader and a writer can be built
-and checked. L2 cannot: diff, merge, and subtree exchange all have to decide
-which node in one tree corresponds to which in another, and the rules for making
-that decision are not written. There is no node identity to key it on, and
-[RFC 0016](rfcs/0016-remove-node-identity.md) records why the specification does
-not define one.
+and checked. L2 cannot yet be claimed: Chapter 3 states subtree exchange, but
+diff and merge have to decide which node in one tree corresponds to which in
+another, and the rules for making that decision are not written. There is no node
+identity to key it on, and [RFC 0016](rfcs/0016-remove-node-identity.md) records
+why the specification does not define one.
 
 Where to start:
 
@@ -112,7 +112,9 @@ Where to start:
 - **[`examples/examples.json`](examples/examples.json)** — the suite. Run each
   `markdown` value through your reader and compare against `tree`. It covers
   lift; projection is checked the other way round, a tree in and a document out,
-  compared byte for byte.
+  compared byte for byte. The file's `rejections` array holds inputs an
+  implementation must refuse; [`examples/README.md`](examples/README.md)
+  describes both.
 - **Check the boundary against your use case.** If what you need is in
   [§1.1.2](spec.md#112-what-this-specification-does-not-define), the answer will
   not arrive later — say so now, while the boundary is still cheap to move.
@@ -127,9 +129,9 @@ parsing rules.
 
 **[`mindmapmd`](https://github.com/mindmapmarkdown/mindmapmd)** is the
 reference implementation. It implements **L1** — lift and canonical projection,
-mutually inverse — and passes the whole suite: 54 of 54 examples lift to the
-prescribed tree, every tree round-trips, and byte identity holds on all 39
-examples that are canonical.
+mutually inverse — and passes the whole suite: 58 of 58 examples lift to the
+prescribed tree, every tree round-trips, byte identity holds on all 42 examples
+that are canonical, and all 11 rejection cases are refused.
 
 It exists to answer one question. **Is this specification implementable?** Clone
 it and run `node --test test/*.test.js`, and the answer stops being a claim made
