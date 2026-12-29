@@ -11,7 +11,31 @@ tests or how a rule is read.
 
 ---
 
-## Unreleased
+## 0.2.0 — 2026-12-29
+
+**Three Normative changes**, each decided by its own RFC: Chapter 3 states
+subtree exchange (RFC [0110](rfcs/0110-subtree-exchange.md)), `L-15` and the
+rejection examples let the suite test a refusal (RFC
+[0114](rfcs/0114-rejection-examples.md)), and *whitespace* has a definition (RFC
+[0130](rfcs/0130-whitespace-denotation.md)). That is why this is a MINOR release
+([`VERSIONING.md` §2](VERSIONING.md#2-the-number)).
+
+An L1 implementation moving from 0.1.1 has two things to check: that it refuses
+what §2.4 turns away, which the 11 entries of `rejections` test, and that it
+trims spaces and tabs and nothing wider, which the new examples in §2.6 test.
+
+The suite this release ships holds **58** examples and **11** rejection cases,
+and the specification has **49** rules. The 54 examples of `v0.1.1` are all here
+and differ only in `start_line` and `end_line`. Each entry below was written
+when its change landed, so its counts, and what it says of the **Version** row,
+are as of that day. The three examples the last entry under *Added* records the
+reference implementation failing pass as of `mindmapmd` `dd3122e`, which was run
+against this suite: **58 of 58**, and all 11 rejection cases refused.
+
+**It claims to close one issue**,
+[#124](https://github.com/mindmapmarkdown/spec/issues/124). It does not claim
+examples for Chapter 3's four `X` rules, which are still owed for the reason
+the first entry gives.
 
 ### Added
 
