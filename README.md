@@ -13,7 +13,7 @@ what the project is and why it exists, start at
 [the organisation page](https://github.com/mindmapmarkdown). If you are here to
 read the specification, implement it, or argue with it, this page is the map.
 
-> **⚠ Draft — released as 0.2.0 on 2026-12-29.**
+> **⚠ Draft — released as 0.2.0 on 2026-12-31.**
 >
 > [`spec.md`](spec.md) contains **Chapters 1, 2 and 3** — scope, conformance and
 > terminology, then the rules that decide which tree a document denotes and
