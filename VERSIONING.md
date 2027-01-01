@@ -116,7 +116,10 @@ gets to decide later that they were met.**
    and L-15 — and holds **no** entry of `examples` and **all eleven** entries of
    `rejections`, so on the old reading the nine best-tested rules in the
    specification were the only untested ones.
-4. **A migration guide exists** for every Breaking change since 0.1.
+4. **A migration guide exists** for every Breaking change since 0.1 —
+   [`docs/migrating.md`](docs/migrating.md), which carries one entry per such
+   change and records, for the changes it does not carry, what was measured
+   to decide that.
 
 The third is the one that cannot be arranged by writing more text, and it is
 deliberately the hardest. A specification with one implementation is a description

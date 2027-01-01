@@ -80,7 +80,7 @@ of claim and are not interchangeable.
 | [`spec.md`](spec.md) | The specification, with its normative examples written inline | Chapters 1–3 |
 | [`examples/examples.json`](examples/examples.json) | Conformance test cases, **generated** from the examples in `spec.md` and never hand-edited | 58 examples, 11 rejection cases |
 | [`rfcs/`](rfcs/) | Proposals for normative change, including rejected ones | |
-| [`docs/`](docs/) | Informative material — an [overview](docs/overview.md) of how the pieces fit together, a [glossary](docs/glossary.md), a guide to [reading a worked example](docs/reading-examples.md), [how languages are handled](docs/i18n.md), and a design exploration of [node correspondence](docs/l2-correspondence.md) | |
+| [`docs/`](docs/) | Informative material — an [overview](docs/overview.md) of how the pieces fit together, a [glossary](docs/glossary.md), a guide to [reading a worked example](docs/reading-examples.md), [how languages are handled](docs/i18n.md), a design exploration of [node correspondence](docs/l2-correspondence.md), and what each release [broke and how to move past it](docs/migrating.md) | |
 | [`tools/`](tools/) | The generator that extracts `examples.json`, the link checker, and their tests | |
 | [`VERSIONING.md`](VERSIONING.md) | What a version number means, when it changes, and what 1.0 would require | |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed, and in which release | 0.2.0 — 2026-12-29 |
@@ -190,6 +190,7 @@ the succession story in [`GOVERNANCE.md`](GOVERNANCE.md).
 - [`docs/reading-examples.md`](docs/reading-examples.md) — how to read a worked example and the JSON tree it expects, from no prior JSON
 - [`docs/i18n.md`](docs/i18n.md) — which text is authoritative, how a translation is written, and why no runtime translation widget is used
 - [`docs/l2-correspondence.md`](docs/l2-correspondence.md) — what L2’s diff and merge need from node correspondence, what three candidate strategies measure out at, and the architectural choice a future RFC has to make
+- [`docs/migrating.md`](docs/migrating.md) — what a release broke and what an implementation has to change, one entry per Breaking change since 0.1
 - [`GOVERNANCE.md`](GOVERNANCE.md) — roles, change classes, RFC process, phase transitions, succession
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to work on the specification
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — participation
