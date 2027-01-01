@@ -363,6 +363,15 @@ test('a label that is not a rule is an error naming it', () => {
   )
 })
 
+test('a rejection case may cite a rule of any family spec.md defines', () => {
+  for (const rule of ['L-15', 'S-3', 'P-1', 'E-7', 'X-4']) {
+    const { rejections } = extract(
+      spec('```example non-conforming', '- a', '.', rule, '```')
+    )
+    assert.deepEqual(rejections[0].rules, [rule])
+  }
+})
+
 test('a not-well-formed case whose tree is not JSON is an error', () => {
   assert.throws(
     () =>

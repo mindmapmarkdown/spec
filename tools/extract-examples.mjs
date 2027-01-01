@@ -96,7 +96,13 @@ const REJECTION_KINDS = {
   'non-conforming': 'document',
   'not-well-formed': 'tree',
 }
-const RULE = /^[LSPE]-\d+$/
+// Every rule family spec.md defines. Chapter 2 has four and Chapter 3 adds
+// X (§2 preamble); the pattern held only Chapter 2's until it was noticed that
+// a rejection case could not cite an X rule. Nothing had needed to — X-4 defers
+// a non-well-formed subtree to S-3, so the eleven cases RFC 0114 added all name
+// an S rule — which is why a gap that has been here since Chapter 3 landed on
+// 2026-12-03 was invisible until it was looked for.
+const RULE = /^[LSPEX]-\d+$/
 
 class ExtractionError extends Error {
   constructor(line, message) {
