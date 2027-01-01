@@ -70,8 +70,9 @@ gets to decide later that they were met.**
 1. **No open Normative question.** Every issue or RFC that would change what
    conforms is decided and landed, or explicitly deferred past 1.0 in writing.
 2. **Every rule is tested, or its absence is explained.** Each normative rule has
-   at least one example in the suite, or a recorded reason why the suite's format
-   cannot express it.
+   at least one **case** in the suite — an example, or a rejection case, which are
+   two kinds of entry and not two names for one — or a recorded reason why the
+   suite's format cannot express it.
 3. **Two independent implementations pass at L1 or above**, at the level each
    claims, written by people who did not write the specification. **An L0 claim
    does not count toward this condition.** §1.2.4 places L0's requirement on
@@ -83,14 +84,16 @@ gets to decide later that they were met.**
    **The pass is against the suite 1.0 ships.** §4 requires a claim to name the
    release it was tested against, *"because the suite that decides it changes
    between releases"* — so a pass of an earlier release is a pass of an earlier
-   set of examples, and condition 2 above is what makes the difference matter:
-   at 1.0 every rule has an example, and a pass that predates some of them is no
+   set of cases, and condition 2 above is what makes the difference matter:
+   at 1.0 every rule has one, and a pass that predates some of them is no
    evidence about the rules it never ran. The test is the suite rather than the
    class: a claim counts when `examples/examples.json` for the release it names
-   holds the same examples as the one 1.0 ships — identical apart from
-   `start_line` and `end_line`, which record where in [`spec.md`](spec.md) an
-   example sits and state nothing an implementation could fail. Every other
-   field must match. The comparison is what decides, not the
+   holds the same **cases** as the one 1.0 ships — every entry of `examples`, of
+   `rejections`, and of any further array a later release adds, identical apart
+   from `start_line` and `end_line`, which record where in [`spec.md`](spec.md) a
+   case sits and state nothing an implementation could fail. Every other field
+   must match, and an array the named release does not carry **at all** is not
+   the same as one it carries empty. The comparison is what decides, not the
    class of the releases in between, because the suite is the thing an
    implementation actually ran against. Comparing the file itself would be
    stricter by accident rather than by design: `examples/examples.json` for
@@ -100,7 +103,19 @@ gets to decide later that they were met.**
    a PATCH that changed, in the same entry's words, *"renamed tests and not one
    changed assertion"*. Nothing here asks a claim to name 1.0, which does not
    exist while these conditions are being evaluated; it asks the suite to be the
-   same one.
+   same one. **Both conditions said "example" when the suite had one kind of
+   entry, and it has had two since 2026-12-13.** RFC 0114 added eleven rejection
+   cases, which extract to a `rejections` array of their own, and 0.2.0 shipped
+   them. Measured: `examples/examples.json` for `v0.1.1` has no `rejections`
+   **key at all** — its top-level members are `_comment`, `source` and
+   `examples` — so a claim against 0.1.1 met the old wording while having run
+   none of the eleven. The reference implementation's claim was moved from 0.1.1
+   to 0.2.0 on 2026-12-31 for exactly that reason, and the gate would not have
+   checked the thing the claim was moved for. Condition 2's gap was the larger
+   of the two: §2.4 of [`spec.md`](spec.md) states **nine** rules — S-1 to S-8
+   and L-15 — and holds **no** entry of `examples` and **all eleven** entries of
+   `rejections`, so on the old reading the nine best-tested rules in the
+   specification were the only untested ones.
 4. **A migration guide exists** for every Breaking change since 0.1.
 
 The third is the one that cannot be arranged by writing more text, and it is
