@@ -218,6 +218,19 @@ tuning parameter rather than a standard.
 
 ## 7. What a next RFC still has to settle
 
+> **That RFC now exists.** [Pull request
+> 136](https://github.com/mindmapmarkdown/spec/pull/136) proposes Chapter 4 and
+> takes position **(b)** of §6. It is in its comment period until **2027-01-15**
+> and nothing here waits on it: this document is a measurement, and the list
+> below is the list it handed over. Of the six, the proposal answers 1, 2, 3, 5
+> and 6, and answers half of 4 — it defines a way to address a node and
+> deliberately spends none of it on Chapter 3, so the `X` rules still have no
+> examples. Questions 5 and 6 are answered by **declining**, which the proposal
+> argues is a decision rather than a silence. This paragraph is not a summary of
+> it; read the RFC if the answers matter to you, and read this list first if the
+> questions do.
+
+
 1. **Whether L2's silence on inter-implementation agreement is deliberate.** §3.
    Everything else follows from the answer, so it is first.
 2. **The operation vocabulary.** Insert, delete, and set-content are forced.
