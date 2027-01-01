@@ -523,10 +523,12 @@ when a case is inserted above it. §1.4.1 makes both a requirement. The array is
 emitted whether or not it is empty, so that a consumer never has to tell "no
 cases" from "an older suite".
 
-**A defect is fixed in passing.** The script's rule-label pattern is
-`/^[LSPE]-\d+$/`, which has been wrong since RFC 0110 landed: a rejection case
-cannot cite an X rule. Nothing has needed to, because X-4 defers to S-3, so the
-gap has been invisible. It becomes `/^[LSPEXD]-\d+$/`.
+**The rule-label pattern gains `D`.** It was `/^[LSPE]-\d+$/` until 2027-01-01
+and is now `/^[LSPEX]-\d+$/` — it had fallen behind Chapter 3 since 2026-12-03,
+which was found while writing this RFC and
+[fixed separately](https://github.com/mindmapmarkdown/spec/pull/138) because it
+stands whatever is decided here. Landing this chapter widens it once more, to
+`/^[LSPEXD]-\d+$/`.
 
 **What §1.4.3 asks for, and how each kind gives it.** The section requires *"an
 input and the exact expected result"*. `apply` and `merge` give exactly that.
