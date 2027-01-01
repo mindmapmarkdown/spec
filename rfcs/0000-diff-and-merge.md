@@ -11,7 +11,7 @@ normative force, and the decision recorded below is made against this file.
 | **Author(s)** | `정제영 <ok@baro.pro>` |
 | **Created** | 2027-01-01 |
 | **Comment period ends** | 2027-01-15 |
-| **Discussion** | <https://github.com/mindmapmarkdown/spec/pull/0> |
+| **Discussion** | <https://github.com/mindmapmarkdown/spec/pull/136> |
 | **Supersedes** | — |
 | **Superseded by** | — |
 

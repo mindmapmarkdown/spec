@@ -15,7 +15,7 @@
 | **작성자** | 정제영 `<ok@baro.pro>` |
 | **작성일** | 2027-01-01 |
 | **코멘트 기간 종료** | 2027-01-15 |
-| **논의** | <https://github.com/mindmapmarkdown/spec/pull/0> |
+| **논의** | <https://github.com/mindmapmarkdown/spec/pull/136> |
 | **대체하는 RFC** | — |
 | **대체된 RFC** | — |
 
